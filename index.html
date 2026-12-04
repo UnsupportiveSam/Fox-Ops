@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#0d282f">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link id="foxManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22FOX%20OPS%22%2C%22short_name%22%3A%22FOX%20OPS%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230d282f%22%2C%22theme_color%22%3A%22%230d282f%22%7D">
     <title>FOX OPS VER 4.87 · BLD 143</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2056,6 +2057,20 @@
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof loadState === 'function') {
                 state = loadState();
+            }
+            if ('serviceWorker' in navigator && window.isSecureContext) {
+                const swCode = `
+                    self.addEventListener('install', e => self.skipWaiting());
+                    self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+                    self.addEventListener('fetch', e => {
+                        if (e.request.method === 'GET') {
+                            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+                        }
+                    });
+                `;
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swUrl).catch(() => {});
             }
             updateHeaderTelemetry();
             renderActiveTab();
