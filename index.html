@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0d282f">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link id="foxManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22FOX%20OPS%22%2C%22short_name%22%3A%22FOX%20OPS%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230d282f%22%2C%22theme_color%22%3A%22%230d282f%22%7D">
+    <link id="foxManifestLink" rel="manifest" href="">
     <title>FOX OPS VER 4.87 · BLD 143</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2058,19 +2058,30 @@
             if (typeof loadState === 'function') {
                 state = loadState();
             }
-            if ('serviceWorker' in navigator && window.isSecureContext) {
-                const swCode = `
-                    self.addEventListener('install', e => self.skipWaiting());
-                    self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-                    self.addEventListener('fetch', e => {
-                        if (e.request.method === 'GET') {
-                            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-                        }
-                    });
-                `;
-                const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                const swUrl = URL.createObjectURL(swBlob);
-                navigator.serviceWorker.register(swUrl).catch(() => {});
+            try {
+                const iconSvg = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="28" fill="#0d282f"/><polygon points="96,24 168,96 96,168 24,96" fill="none" stroke="#57e2ff" stroke-width="6"/><path d="M54 52l22 22h40l22-22-4 38 15 17-27 22-25 27-25-27-27-22 15-17-4-38z" fill="#9ff1ff"/></svg>');
+                const manifestObj = {
+                    name: 'FOX OPS',
+                    short_name: 'FOX OPS',
+                    id: './',
+                    start_url: './',
+                    scope: './',
+                    display: 'standalone',
+                    background_color: '#0d282f',
+                    theme_color: '#0d282f',
+                    icons: [
+                        { src: `data:image/svg+xml,${iconSvg}`, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                        { src: `data:image/svg+xml,${iconSvg}`, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const linkEl = document.getElementById('foxManifestLink');
+                if (linkEl) linkEl.href = manifestUrl;
+            } catch (e) {}
+
+            if ('serviceWorker' in navigator && window.isSecureContext && window.location.protocol.startsWith('http')) {
+                navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
             }
             updateHeaderTelemetry();
             renderActiveTab();
