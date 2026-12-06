@@ -1,1599 +1,1592 @@
 <!DOCTYPE html>
-<html lang="en" class="dark bg-[#0e2b33]" style="background-color:#0e2b33;color:#e6f4f7;">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0e2b33" />
-  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b242b" />
+  <meta name="description" content="FOX-OPS tactical iDroid wardrobe, Wilton AO weather, and mission terminal." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FOX-OPS" />
-  <link id="pwa-manifest-link" rel="manifest" />
-  <link id="pwa-icon-link" rel="icon" type="image/svg+xml" />
-  <link id="pwa-apple-icon-link" rel="apple-touch-icon" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>FOX-OPS // iDROID VER 3.02</title>
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <link id="pwa-icon" rel="apple-touch-icon" href="" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Chakra+Petch:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
   <style>
-    /* =========================================================================
-       FOX-OPS // iDROID VER 3.02 THEME TOKENS & TACTICAL SURFACE STYLES
-       ========================================================================= */
     :root {
-      --bg-base: #0e2b33;
-      --bg-deep: #071920;
-      --bg-panel: rgba(16, 48, 57, 0.8);
-      --bg-panel-solid: #10323c;
-      --bg-card: rgba(13, 39, 47, 0.86);
-      --border-dim: rgba(56, 189, 248, 0.22);
-      --border-bright: rgba(34, 211, 238, 0.58);
-      --cyan: #22d3ee;
-      --cyan-soft: #38bdf8;
-      --amber: #f59e0b;
-      --amber-bright: #fbbf24;
-      --crimson: #ef5350;
-      --text-main: #eaf6f8;
-      --text-muted: #84adb6;
+      --bg-deep: #0b232a;
+      --bg-panel: rgba(16, 46, 54, 0.88);
+      --bg-panel-alt: rgba(11, 33, 39, 0.92);
+      --border-cyan: rgba(63, 169, 196, 0.34);
+      --border-bright: #45b3cc;
+      --accent-cyan: #45b3cc;
+      --accent-glow: #67c7dc;
+      --accent-amber: #eab308;
+      --text-main: #e6f4f7;
+      --text-dim: #7fb8c6;
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
 
-    html, body {
+    html {
+      font-size: 17.5px;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+    }
+
+    body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-base);
-      color: #f4fbfd;
-      font-family: 'Chakra Petch', 'Oswald', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 16px;
-      line-height: 1.45;
+      width: 100%;
       height: 100dvh;
       max-height: 100dvh;
       overflow: hidden;
+      font-family: 'Rajdhani', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      background-color: #0b242b;
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(33, 94, 108, 0.28) 0%, rgba(12, 39, 46, 0.72) 58%, rgba(8, 26, 31, 0.96) 100%),
+        linear-gradient(to right, rgba(72, 168, 190, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(72, 168, 190, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(72, 168, 190, 0.13) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(72, 168, 190, 0.13) 1px, transparent 1px);
+      background-size: 100% 100%, 16px 16px, 16px 16px, 80px 80px, 80px 80px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Subtle iDroid holographic reticle watermark behind panels */
+    .idroid-bg-reticle {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.09;
     }
 
     .font-mono-tech {
-      font-family: 'Share Tech Mono', 'Chakra Petch', ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.04em;
-    }
-
-    .font-idroid-display {
-      font-family: 'Oswald', 'Chakra Petch', sans-serif;
+      font-family: 'Share Tech Mono', monospace;
+      font-variant-numeric: tabular-nums;
       letter-spacing: 0.03em;
     }
 
-    .font-mono-tech {
-      font-family: 'Share Tech Mono', 'Chakra Petch', ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.06em;
-    }
-
-    .font-idroid-display {
-      font-family: 'Oswald', 'Chakra Petch', sans-serif;
+    .font-condensed {
+      font-family: 'Rajdhani', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 700;
       letter-spacing: 0.04em;
     }
 
-    /* Marine-teal tactical grid and subtle central telemetry glow */
-    body::before {
+    /* Subtle CRT scanline overlay */
+    .scanlines::after {
       content: "";
       position: fixed;
       inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
-        radial-gradient(circle at 50% 15%, rgba(34, 211, 238, 0.14), rgba(7, 25, 32, 0.35) 75%);
-      background-size: 28px 28px, 28px 28px, 100% 100%;
       pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Non-interactive scanline overlay */
-    .scanlines {
-      position: fixed;
-      inset: 0;
+      z-index: 90;
       background: repeating-linear-gradient(
         to bottom,
         rgba(0, 0, 0, 0) 0px,
-        rgba(0, 0, 0, 0) 2px,
-        rgba(7, 25, 32, 0.24) 3px,
-        rgba(7, 25, 32, 0.24) 4px
+        rgba(0, 0, 0, 0) 4px,
+        rgba(5, 19, 23, 0.05) 5px,
+        rgba(5, 19, 23, 0.05) 6px
       );
-      pointer-events: none;
-      z-index: 60;
     }
 
-    .font-mono-tech {
-      font-family: 'Share Tech Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.05em;
+    /* Slate-Teal MGSV iDroid Panels & Header Bars */
+    .tactical-panel {
+      background: linear-gradient(180deg, rgba(17, 49, 58, 0.84) 0%, rgba(12, 37, 44, 0.88) 100%);
+      border: 1px solid rgba(69, 179, 204, 0.30);
+      box-shadow: inset 0 0 14px rgba(45, 138, 158, 0.08);
+      backdrop-filter: blur(2px);
     }
 
-    .idroid-panel {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-dim);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: inset 0 1px 0 rgba(56, 189, 248, 0.09);
+    .idroid-header-bar {
+      background: linear-gradient(90deg, rgba(45, 146, 168, 0.34) 0%, rgba(24, 86, 100, 0.24) 65%, rgba(14, 43, 51, 0.10) 100%);
+      border-top: 1px solid rgba(103, 199, 220, 0.55);
+      border-bottom: 1px solid rgba(103, 199, 220, 0.55);
+      border-left: 1px solid rgba(103, 199, 220, 0.28);
+      border-right: 1px solid rgba(103, 199, 220, 0.18);
+      color: #e6f4f7;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+      transition: background 0.12s ease, transform 0.08s ease;
+    }
+
+    .idroid-header-bar:active {
+      background: linear-gradient(90deg, rgba(69, 179, 204, 0.46) 0%, rgba(34, 114, 132, 0.30) 75%, rgba(14, 43, 51, 0.16) 100%);
+      transform: scale(0.99);
     }
 
     .idroid-btn {
-      background: rgba(18, 56, 66, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      color: #bae6fd;
-      transition: all 0.14s ease;
-    }
-
-    .idroid-btn:hover {
-      background: rgba(34, 211, 238, 0.18);
-      border-color: #22d3ee;
-      color: #ffffff;
+      background: linear-gradient(90deg, rgba(35, 122, 142, 0.28) 0%, rgba(20, 72, 84, 0.22) 70%, rgba(13, 39, 46, 0.12) 100%);
+      border-top: 1px solid rgba(69, 179, 204, 0.42);
+      border-bottom: 1px solid rgba(69, 179, 204, 0.42);
+      border-left: 1px solid rgba(69, 179, 204, 0.26);
+      border-right: 1px solid rgba(69, 179, 204, 0.20);
+      color: #e6f4f7;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+      transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
     }
 
     .idroid-btn:active {
       transform: scale(0.985);
+      background: linear-gradient(90deg, rgba(69, 179, 204, 0.42) 0%, rgba(35, 122, 142, 0.28) 80%, rgba(14, 43, 51, 0.18) 100%);
+      border-top-color: #7dd3fc;
+      border-bottom-color: #7dd3fc;
     }
 
-    .idroid-btn-cyan-active {
-      background: linear-gradient(180deg, rgba(34, 211, 238, 0.24) 0%, rgba(16, 64, 78, 0.94) 100%);
-      border: 1px solid #22d3ee;
-      color: #e0f7fa;
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.18), inset 0 1px 0 rgba(224, 247, 250, 0.25);
-      transition: all 0.14s ease;
+    .idroid-active-row {
+      background: linear-gradient(90deg, rgba(52, 158, 182, 0.34) 0%, rgba(28, 98, 114, 0.26) 75%, rgba(14, 43, 51, 0.16) 100%);
+      border-top: 1px solid #67c7dc !important;
+      border-bottom: 1px solid #67c7dc !important;
+      border-left: 1px solid rgba(103, 199, 220, 0.55) !important;
+      border-right: 1px solid rgba(103, 199, 220, 0.45) !important;
+      color: #e6f4f7 !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
     }
 
-    .idroid-btn-cyan-active:hover {
-      background: linear-gradient(180deg, rgba(34, 211, 238, 0.34) 0%, rgba(22, 80, 96, 0.96) 100%);
-      color: #ffffff;
+    /* Hidden scrollbars for internal lists when needed */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-
-    /* MGSV iDroid highlighted selection bar (cyan-white wash with crisp border) */
-    .idroid-selected-row {
-      background: linear-gradient(90deg, rgba(165, 243, 252, 0.34) 0%, rgba(34, 211, 238, 0.16) 78%, rgba(14, 43, 51, 0.25) 100%);
-      border-top: 1px solid rgba(207, 250, 254, 0.72) !important;
-      border-bottom: 1px solid rgba(207, 250, 254, 0.72) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-    }
-
-    /* MGSV iDroid category tab strip with LB / RB shoulder indicators */
-    .idroid-category-bar {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 6px;
-      background: rgba(7, 25, 32, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-    }
-
-    .idroid-cat-pill {
-      padding: 3px 7px;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      background: rgba(16, 48, 57, 0.65);
-      color: #93c5fd;
-      cursor: pointer;
-      transition: all 0.12s ease;
-    }
-
-    .idroid-cat-pill-active {
-      background: #e0f2fe;
-      color: #071920;
-      border-color: #ffffff;
-      font-weight: 700;
-      box-shadow: 0 0 10px rgba(186, 230, 253, 0.45);
-    }
-
-    /* Bottom MGSV iDroid status & action strip (clock / cycle / CLO / action key) */
-    .idroid-bottom-telemetry {
-      background: rgba(7, 25, 32, 0.88);
-      border: 1px solid rgba(56, 189, 248, 0.34);
-      padding: 6px 10px;
-    }
-
-    .idroid-btn-amber {
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.26) 0%, rgba(120, 53, 15, 0.86) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.75);
-      color: #fef3c7;
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.18), inset 0 1px 0 rgba(254, 243, 199, 0.25);
-      transition: all 0.14s ease;
-    }
-
-    .idroid-btn-amber:hover {
-      background: linear-gradient(180deg, rgba(245, 158, 11, 0.38) 0%, rgba(146, 64, 14, 0.92) 100%);
-      border-color: #fbbf24;
-      color: #ffffff;
-    }
-
-    /* Frameless horizontal divider rows (no gold box fill on mission rows) */
-    .idroid-list-row {
-      border-top: 1px solid rgba(56, 189, 248, 0.16);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
-      margin-top: -1px;
-      background: transparent;
-      transition: background-color 0.14s ease;
-    }
-
-    .idroid-list-row:hover {
-      background: rgba(56, 189, 248, 0.08);
-    }
-
-    .fox-dot-slot {
-      width: 12px;
-      min-width: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .fox-new-sideop-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 9999px;
-      background-color: #22d3ee;
-      box-shadow: 0 0 7px rgba(34, 211, 238, 0.95), 0 0 12px rgba(56, 189, 248, 0.45);
-      flex-shrink: 0;
-    }
-
-    .fox-new-priority-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 9999px;
-      background-color: #fbbf24;
-      box-shadow: 0 0 7px rgba(245, 158, 11, 0.95), 0 0 12px rgba(254, 243, 199, 0.45);
-      flex-shrink: 0;
-    }
-
-    .fox-checkbox {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 22px;
-      height: 22px;
-      min-width: 22px;
-      border: 1.5px solid rgba(186, 230, 253, 0.65);
-      background: rgba(7, 25, 32, 0.88);
-      border-radius: 1px;
-      display: inline-grid;
-      place-content: center;
-      cursor: pointer;
-      transition: all 0.12s ease;
-    }
-
-    .fox-checkbox:checked {
-      background: #22d3ee;
-      border-color: #e0f7fa;
-    }
-
-    .fox-checkbox:checked::after {
-      content: "";
-      width: 11px;
-      height: 6px;
-      border-left: 2.5px solid #071920;
-      border-bottom: 2.5px solid #071920;
-      transform: rotate(-45deg) translate(1px, -1px);
-    }
-
-    .fox-checkbox-gold {
-      border-color: rgba(251, 191, 36, 0.85);
-    }
-
-    .fox-checkbox-gold:checked {
-      background: #f59e0b;
-      border-color: #fde68a;
-    }
-
-    .fox-checkbox-gold:checked::after {
-      border-left-color: #071920;
-      border-bottom-color: #071920;
-    }
-
-    .fox-op-done {
-      color: #6b8e96 !important;
-      text-decoration: line-through;
-      opacity: 0.62;
-    }
-
-    .fox-op-failed {
-      background: rgba(127, 29, 29, 0.3);
-      border-top-color: rgba(239, 83, 80, 0.38);
-      border-bottom-color: rgba(239, 83, 80, 0.38);
-    }
-
-    .fox-priority-gold {
-      color: #fbbf24;
-      text-shadow: 0 0 10px rgba(245, 158, 11, 0.22);
-    }
-
-    .pouch-bubble {
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      background: rgba(7, 25, 32, 0.82);
-      color: #84adb6;
-      transition: all 0.14s ease;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .pouch-bubble:hover {
-      border-color: rgba(34, 211, 238, 0.6);
-      color: #e0f7fa;
-    }
-
-    .pouch-bubble-packed {
-      border-color: #22d3ee;
-      background: rgba(34, 211, 238, 0.2);
-      color: #e0f7fa;
-      box-shadow: inset 0 0 10px rgba(34, 211, 238, 0.14);
-    }
-
-    .slot-watermark {
-      position: absolute;
-      right: 10px;
-      bottom: 2px;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: rgba(56, 189, 248, 0.065);
-      pointer-events: none;
-      user-select: none;
-      line-height: 1;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body class="selection:bg-cyan-500/30 selection:text-cyan-100">
-  <!-- Subtle non-interactive CRT scanline overlay -->
-  <div class="scanlines" aria-hidden="true"></div>
+<body class="scanlines">
 
-  <!-- =========================================================================
-       BOOT OVERLAY (0% -> 100% SYNCING MASTER WARDROBE -> /BRIEFING)
-       ========================================================================= -->
-  <div id="boot-screen" class="fixed inset-0 z-50 flex flex-col justify-between p-5 bg-[#0e2b33] transition-opacity duration-300">
-    <div class="flex items-center justify-between border-b border-cyan-400/20 pb-2.5 font-mono-tech text-[11px] text-cyan-300/80">
-      <span>iDROID VER 3.02 // MIL-SPEC HUD</span>
-      <span>MIL-SPEC HUD VER 4.92 · BLD 156</span>
-    </div>
-
-    <div class="my-auto flex flex-col items-center text-center px-4">
-      <div class="relative w-24 h-24 flex items-center justify-center mb-5">
-        <div class="absolute inset-1 border border-dashed border-cyan-400/30 rounded-lg"></div>
-        <div class="w-16 h-16 rotate-45 border border-cyan-400/75 bg-cyan-950/50 flex items-center justify-center shadow-[0_0_24px_rgba(34,211,238,0.2)]">
-          <svg class="-rotate-45 w-7 h-7 text-cyan-300" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M4 4l4.5 3.5L12 6l3.5 1.5L20 4l-1.5 8.5L12 20l-6.5-7.5L4 4zm5.2 6.5L8 12l2.2.8-.2-2.3zm5.6 0l-.8 2.3L16 12l-1.2-1.5z"/>
-          </svg>
-        </div>
-      </div>
-
-      <h1 class="font-mono-tech text-2xl tracking-[0.28em] text-white font-semibold mb-1.5">FOX OPS</h1>
-      <p class="font-mono-tech text-[11px] tracking-[0.2em] text-amber-300/85 uppercase">Tactical Field &amp; Sortie Terminal</p>
-    </div>
-
-    <div class="w-full max-w-md mx-auto space-y-3 pb-2">
-      <div class="w-full h-1.5 bg-[#071920] border border-cyan-400/25 overflow-hidden">
-        <div id="boot-bar" class="h-full bg-cyan-300 transition-all duration-150" style="width: 0%;"></div>
-      </div>
-      <div id="boot-status" class="text-center font-mono-tech text-[11px] tracking-[0.16em] text-cyan-200/85 uppercase">
-        SYNCING MASTER WARDROBE... 0%
-      </div>
-      <button
-        type="button"
-        onclick="finishBoot()"
-        class="w-full py-2.5 idroid-btn-cyan-active font-mono-tech text-xs tracking-[0.2em] uppercase cursor-pointer"
-      >
-        INITIALIZE BRIEFING &nbsp;▸
-      </button>
-    </div>
+  <!-- Ambient MGSV iDroid Holographic Wireframe Backdrop -->
+  <div class="idroid-bg-reticle" aria-hidden="true">
+    <svg class="w-[92vw] max-w-[440px] h-auto text-cyan-300" viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="175" stroke="currentColor" stroke-width="0.8" stroke-dasharray="4 6" />
+      <circle cx="200" cy="200" r="132" stroke="currentColor" stroke-width="1.2" />
+      <circle cx="200" cy="200" r="88" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 4" />
+      <line x1="10" y1="200" x2="390" y2="200" stroke="currentColor" stroke-width="0.6" />
+      <line x1="200" y1="10" x2="200" y2="390" stroke="currentColor" stroke-width="0.6" />
+      <polygon points="200,48 352,200 200,352 48,200" stroke="currentColor" stroke-width="0.7" />
+    </svg>
   </div>
 
   <!-- =========================================================================
-       MAIN APPLICATION SHELL
-       ========================================================================= -->
-  <div id="app-shell" class="relative z-10 max-w-lg mx-auto h-[100dvh] max-h-[100dvh] overflow-hidden flex flex-col px-2.5 pt-2 pb-2 opacity-0 transition-opacity duration-300">
-    <!-- TOP HUD HEADER WITH DIRECT-TAP BREADCRUMB, BUILD & 3 LIVE STATS -->
-    <header class="idroid-panel px-3 py-2.5 mb-2 shrink-0 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0 flex-1">
-        <button
-          type="button"
-          onclick="navigateTo('briefing')"
-          title="Return to Briefing"
-          class="w-8 h-8 shrink-0 border border-cyan-400/45 bg-[#071920]/70 flex items-center justify-center text-cyan-300 hover:border-cyan-300 cursor-pointer"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M4 4l4.5 3.5L12 6l3.5 1.5L20 4l-1.5 8.5L12 20l-6.5-7.5L4 4z"/>
-          </svg>
-        </button>
+       BOOT SEQUENCE SCREEN
+  ========================================================================== -->
+  <div id="boot-screen" class="fixed inset-0 z-50 bg-[#061b22] flex flex-col justify-between p-4 max-w-md mx-auto">
+    <div class="border-b border-cyan-400/35 pb-2 flex items-center justify-between font-mono-tech text-xs text-sky-300">
+      <span>iDROID VER 3.02 // MIL-SPEC HUD</span>
+      <span class="text-cyan-300">BLD 156</span>
+    </div>
 
-        <div class="min-w-0 flex-1">
-          <!-- Direct-tap path breadcrumb segments -->
-          <div id="hud-breadcrumb" class="font-mono-tech text-xs leading-tight flex items-center flex-wrap gap-0.5 truncate">
-            <button type="button" onclick="navigateTo('briefing')" class="text-cyan-300 hover:text-white cursor-pointer truncate">fox_ops/briefing</button>
-          </div>
-          <!-- Build + 3 compact live stats -->
-          <div class="font-mono-tech text-[11px] leading-tight text-cyan-200/90 flex items-center gap-1.5 mt-0.5 whitespace-nowrap">
-            <span class="text-amber-300 font-semibold">BLD 156</span>
-            <span class="text-cyan-400/40">·</span>
-            <span id="hud-stat-ops">OPS 0</span>
-            <span class="text-cyan-400/40">·</span>
-            <span id="hud-stat-clo">CLO 0.00</span>
-            <span class="text-cyan-400/40">·</span>
-            <span id="hud-stat-pouch">PK 0/0</span>
-          </div>
+    <div class="flex flex-col items-center justify-center my-auto text-center gap-4">
+      <div class="w-24 h-24 border border-dashed border-cyan-400/45 flex items-center justify-center relative">
+        <div class="w-16 h-16 border border-cyan-400 rotate-45 flex items-center justify-center bg-[#0b2229] shadow-[0_0_15px_rgba(34,211,238,0.2)]">
+          <svg class="-rotate-45 w-8 h-8 text-cyan-300" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 4L9 8H15L20 4L18 13L12 20L6 13L4 4Z" />
+          </svg>
         </div>
       </div>
+      <div>
+        <h1 class="font-condensed text-3xl font-bold tracking-[0.22em] text-[#e0f7fa] drop-shadow-[0_0_8px_rgba(56,189,248,0.45)]">FOX-OPS</h1>
+        <p class="font-mono-tech text-xs tracking-[0.16em] text-cyan-300 mt-1">TACTICAL FIELD &amp; SORTIE TERMINAL</p>
+      </div>
+    </div>
+
+    <div class="space-y-2.5 pb-2">
+      <div class="w-full h-1.5 bg-[#0b2229] border border-cyan-400/40 overflow-hidden">
+        <div id="boot-bar" class="h-full bg-cyan-400 shadow-[0_0_8px_#22d3ee] transition-all duration-100" style="width: 0%;"></div>
+      </div>
+      <div id="boot-status" class="font-mono-tech text-xs text-center tracking-wider text-sky-300">
+        SYNCING WILTON TELEMETRY... 0%
+      </div>
+      <button
+        type="button"
+        id="hud-install-btn"
+        onclick="handleInstallAction()"
+        class="hidden idroid-btn px-2 py-1.5 font-condensed text-xs font-bold tracking-wider items-center gap-1 shrink-0 cursor-pointer text-cyan-200 border-cyan-300/70"
+        title="Install FOX-OPS App"
+      >
+        <span>INSTALL APP</span>
+      </button>
 
       <button
         type="button"
-        onclick="toggleCodecModal()"
-        class="idroid-btn px-3 py-2 font-mono-tech text-xs tracking-wider shrink-0 cursor-pointer"
+        onclick="openCodecModal()"
+        class="idroid-btn px-2.5 py-1.5 font-condensed text-xs font-bold tracking-wider flex items-center gap-1.5 shrink-0 cursor-pointer"
       >
-        ((·)) CODEC
+        <span>((·)) CODEC</span>
       </button>
     </header>
 
-    <!-- ACTIVE VIEW CONTAINER (LOCKED TO VIEWPORT HEIGHT, NO SCROLL) -->
-    <main id="view-container" class="flex-1 min-h-0 overflow-hidden flex flex-col justify-between gap-2"></main>
+    <!-- DYNAMIC VIEWPORT CONTENT (NO PAGE SCROLL) -->
+    <main id="main-content" class="flex-1 min-h-0 flex flex-col justify-between gap-2 overflow-hidden"></main>
 
-    <!-- PERSISTENT MGSV-STYLE BOTTOM STATUS & CLO READOUT BAR -->
-    <footer class="idroid-bottom-telemetry mt-2 shrink-0 flex items-center justify-between gap-2 font-mono-tech text-xs py-2 px-3">
-      <div class="flex items-center gap-1.5 text-cyan-200">
-        <span class="text-amber-300">CYC</span>
-        <span id="hud-footer-cycle" class="font-semibold text-white">#14</span>
-        <span class="text-cyan-400/40">|</span>
-        <span id="hud-footer-clock">22:02</span>
+    <!-- BOTTOM SYSTEM TELEMETRY STRIP -->
+    <footer class="tactical-panel px-2.5 py-1.5 flex items-center justify-between font-mono-tech text-xs shrink-0">
+      <div class="flex items-center gap-2 text-sky-300">
+        <span class="text-cyan-300 font-bold" id="footer-cycle">CYC #14</span>
+        <span class="text-cyan-500/60">|</span>
+        <span id="live-clock" class="text-[#e0f7fa]">08:00</span>
       </div>
-      <div class="flex items-center gap-1.5 text-right">
-        <span class="text-cyan-300/75 text-[10px]">RIG/TGT</span>
-        <span id="hud-footer-clo" class="text-amber-300 font-semibold">0.00/0.00 CLO</span>
+      <div id="footer-clo-readout" class="text-sky-300">
+        RIG/TGT <span class="text-[#e0f7fa] font-bold">1.92/1.92 CLO</span>
       </div>
     </footer>
   </div>
 
   <!-- =========================================================================
-       CODEC MODAL: THERMAL / CLO SETTINGS, M-EDITORS & POUCH / SYS
-       ========================================================================= -->
-  <div id="codec-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-[#071920]/88 backdrop-blur-sm">
-    <div class="idroid-panel w-full max-w-lg max-h-[88vh] flex flex-col border-cyan-400/50 overflow-hidden">
-      <div class="flex items-center justify-between border-b border-cyan-400/20 px-3.5 py-2.5 bg-[#071920]">
-        <span class="font-mono-tech text-xs text-cyan-300 tracking-widest">CODEC // SETTINGS &amp; M-EDITORS</span>
-        <button type="button" onclick="toggleCodecModal(false)" class="font-mono-tech text-xs text-cyan-200 hover:text-white px-2 py-0.5 border border-cyan-400/30 cursor-pointer">
-          [X] CLOSE
-        </button>
+       CUSTOM IN-APP iDROID GEAR SELECTOR MODAL
+  ========================================================================== -->
+  <div id="slot-selector-modal" class="hidden fixed inset-0 z-40 bg-[#041014]/85 backdrop-blur-xs flex items-end sm:items-center justify-center p-2.5">
+    <div class="w-full max-w-md tactical-panel border-cyan-400 flex flex-col max-h-[82dvh] overflow-hidden shadow-[0_0_24px_rgba(34,211,238,0.18)]">
+      <!-- Holographic iDroid Header Bar -->
+      <div class="idroid-header-bar px-3 py-2 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 bg-cyan-400 shadow-[0_0_6px_#22d3ee]"></span>
+          <span id="selector-slot-title" class="font-condensed text-base font-bold tracking-wider uppercase text-[#e0f7fa]">
+            SELECT LAYER
+          </span>
+        </div>
+        <span id="selector-target-badge" class="font-mono-tech text-xs font-bold text-cyan-200">
+          TGT 1.92 CLO
+        </span>
       </div>
 
-      <!-- SUB-NAVIGATION TABS INSIDE CODEC -->
-      <div class="grid grid-cols-3 border-b border-cyan-400/20 bg-[#092129] font-mono-tech text-[11px]">
-        <button id="codec-tab-thermal" type="button" onclick="setCodecTab('thermal')" class="py-2 text-cyan-200 border-b-2 border-cyan-300 bg-cyan-500/10 cursor-pointer">
-          THERMAL / CLO
+      <!-- Current Thermal Status Bar inside Selector -->
+      <div id="selector-thermal-bar" class="px-3 py-1.5 bg-[#07181d] border-b border-cyan-400/35 flex items-center justify-between font-mono-tech text-xs text-sky-300 shrink-0">
+        <span>CURRENT RIG: 1.92 CLO</span>
+        <span class="text-cyan-300">TOL ±0.15</span>
+      </div>
+
+      <!-- Option Rows -->
+      <div id="selector-options-list" class="p-2.5 space-y-1.5 overflow-y-auto no-scrollbar flex-1"></div>
+
+      <!-- Bottom Close Action -->
+      <div class="p-2.5 border-t border-cyan-400/35 bg-[#061b22] shrink-0">
+        <button
+          type="button"
+          onclick="closeSlotSelector()"
+          class="idroid-btn w-full py-2 px-3 font-condensed text-sm font-bold tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Close Selector</span>
         </button>
-        <button id="codec-tab-editors" type="button" onclick="setCodecTab('editors')" class="py-2 text-cyan-300/70 border-b-2 border-transparent hover:text-cyan-100 cursor-pointer">
-          M-EDITORS
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       ((·)) CODEC / SETTINGS & TELEMETRY EDITOR MODAL
+  ========================================================================== -->
+  <div id="codec-modal" class="hidden fixed inset-0 z-40 bg-[#041014]/85 backdrop-blur-xs flex items-end sm:items-center justify-center p-2.5">
+    <div class="w-full max-w-md tactical-panel border-cyan-400 flex flex-col max-h-[85dvh] overflow-hidden shadow-[0_0_24px_rgba(34,211,238,0.18)]">
+      <!-- Holographic iDroid Header Bar -->
+      <div class="idroid-header-bar px-3 py-2 flex items-center justify-between shrink-0">
+        <span class="font-condensed text-base font-bold tracking-wider uppercase text-[#e0f7fa]">
+          ((·)) CODEC // SYSTEM &amp; DATA
+        </span>
+        <span class="font-mono-tech text-xs font-bold text-cyan-200">FREQ 140.85</span>
+      </div>
+
+      <!-- Sub-tabs -->
+      <div class="grid grid-cols-4 border-b border-cyan-400/35 bg-[#07181d] font-mono-tech text-[11px] shrink-0">
+        <button type="button" onclick="setCodecTab('ops')" id="codec-tab-ops" class="py-2 font-bold text-cyan-300 border-b-2 border-cyan-400 bg-cyan-400/10 cursor-pointer">
+          OPS
         </button>
-        <button id="codec-tab-pouch" type="button" onclick="setCodecTab('pouch')" class="py-2 text-cyan-300/70 border-b-2 border-transparent hover:text-cyan-100 cursor-pointer">
+        <button type="button" onclick="setCodecTab('gear')" id="codec-tab-gear" class="py-2 text-sky-300/75 cursor-pointer">
+          GEAR / CLO
+        </button>
+        <button type="button" onclick="setCodecTab('thermal')" id="codec-tab-thermal" class="py-2 text-sky-300/75 cursor-pointer">
+          THERMAL
+        </button>
+        <button type="button" onclick="setCodecTab('sys')" id="codec-tab-sys" class="py-2 text-sky-300/75 cursor-pointer">
           POUCH / SYS
         </button>
       </div>
 
-      <div id="codec-body" class="p-3.5 overflow-y-auto space-y-3 flex-1 text-xs"></div>
+      <!-- CODEC Body -->
+      <div id="codec-body" class="p-3 space-y-3 overflow-y-auto no-scrollbar flex-1 text-sm"></div>
+
+      <!-- CODEC Footer -->
+      <div class="p-2.5 border-t border-cyan-400/35 bg-[#061b22] shrink-0">
+        <button
+          type="button"
+          onclick="closeCodecModal()"
+          class="idroid-btn w-full py-2 px-3 font-condensed text-sm font-bold tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>End Transmission</span>
+        </button>
+      </div>
     </div>
   </div>
 
+  <!-- =========================================================================
+       APPLICATION STATE & TACTICAL ENGINE
+  ========================================================================== -->
   <script>
-    /* =========================================================================
-       CONSTANTS & CATALOG DATA
-       ========================================================================= */
-    const STORAGE_KEY = 'fox_ops_idroid_v302_bl156';
-    const DAY_MS = 24 * 60 * 60 * 1000;
-    const PRIORITY_CADENCE_PRESETS = ['1W', '2W', '4W', '8W', '12W'];
+    /* -------------------------------------------------------------------------
+       1. PWA MANIFEST & SVG ICON REGISTRATION (CHROME INSTALLABLE)
+    -------------------------------------------------------------------------- */
+    (function setupPWA() {
+      try {
+        const svgIcon = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <rect width="512" height="512" rx="96" fill="#0e2b33"/>
+            <rect x="28" y="28" width="456" height="456" rx="72" fill="none" stroke="#38bdf8" stroke-width="12"/>
+            <path d="M110 120L205 195H307L402 120L365 290L256 410L147 290L110 120Z" fill="#f59e0b"/>
+          </svg>
+        `.trim();
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+        const iconLink = document.getElementById('pwa-icon');
+        if (iconLink) iconLink.href = iconUrl;
 
-    const WILTON_HOURLY_FORECAST = [
-      { id: '09:00', time: '09:00', tempC: 3, windMph: 14, sky: 'CRISP OVERCAST', defaultRain: 'dry' },
-      { id: '12:00', time: '12:00', tempC: 4, windMph: 14, sky: 'CRISP OVERCAST', defaultRain: 'dry' },
-      { id: '15:00', time: '15:00', tempC: 5, windMph: 12, sky: 'BROKEN CLOUD', defaultRain: 'dry' },
-      { id: '18:00', time: '18:00', tempC: 3, windMph: 15, sky: 'CHILL WIND', defaultRain: 'drizzle' }
-    ];
+        const manifestObj = {
+          name: 'FOX-OPS // iDROID VER 3.02',
+          short_name: 'FOX-OPS',
+          description: 'Tactical Field, Mission & Thermal Sortie Terminal',
+          start_url: '.',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#0b2229',
+          theme_color: '#0e2b33',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestLink = document.getElementById('pwa-manifest');
+        if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
 
-    const WARDROBE_CATALOG = {
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          const swCode = `
+            self.addEventListener('install', e => self.skipWaiting());
+            self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+            self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => new Response('OFFLINE'))));
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch (e) {
+        // Safe fallback for restricted file/content schemes
+      }
+    })();
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    /* -------------------------------------------------------------------------
+       2. MASTER WARDROBE (SHELL WIND UPDATE 2) & TACTICAL STATE
+    -------------------------------------------------------------------------- */
+    const WARDROBE = {
       shell: [
-        { id: 'sh-canvas', name: 'Canvas Coat', clo: 0.85, rain: ['dry', 'drizzle'], hooded: true },
-        { id: 'sh-bomber-lined', name: 'Lined Bomber (Flight)', clo: 0.72, rain: ['dry', 'drizzle'], hooded: false },
-        { id: 'sh-hardshell', name: 'Gore-Tex Field Shell', clo: 0.48, rain: ['dry', 'drizzle', 'storm'], hooded: true },
-        { id: 'sh-bomber-unlined', name: 'Unlined Bomber (Wimbledon)', clo: 0.36, rain: ['dry'], hooded: false },
-        { id: 'sh-none', name: 'No Outer Shell', clo: 0.00, rain: ['dry'], hooded: false }
+        { id: 'none', name: 'No Outer Shell', clo: 0.00, wind: 'NONE', rain: ['dry'], note: 'Zero shell wind barrier; dry conditions only.' },
+        { id: 'puffer_green', name: 'Puffer (Green)', clo: 1.30, wind: 'HIGH', rain: ['dry'], maxTemp: 5, note: 'Corduroy baffle insulation; gated strictly to ≤ 5°C.' },
+        { id: 'padded_bomber', name: 'Padded Bomber (Burgundy)', clo: 0.55, wind: 'HIGH', rain: ['dry'], clammyHigh: true, note: 'High wind block; clammy thermal buildup in HIGH activity.' },
+        { id: 'canvas_coat', name: 'Canvas Coat', clo: 0.45, wind: 'HIGH', rain: ['dry'], antiHoodie: true, note: 'High wind block; ANTI-HOODIE LOCK active. Maintain DWR.' },
+        { id: 'waterproof_coat', name: 'Waterproof Coat', clo: 0.40, wind: 'HIGH', rain: ['dry', 'drizzle', 'storm'], note: '10,000mm membrane; storm-ready & layers cleanly over hoodies.' },
+        { id: 'lined_flight', name: 'Lined Bomber (Flight)', clo: 0.35, wind: 'MOD', rain: ['dry', 'drizzle'], note: 'Crinkled polyamide shell; drizzle-capable moderate wind block.' },
+        { id: 'lined_green', name: 'Lined Bomber (Green)', clo: 0.35, wind: 'MOD', rain: ['dry'], note: 'Moderate wind defense; dry conditions only.' },
+        { id: 'unlined_wimbledon', name: 'Unlined Bomber (Wimbledon)', clo: 0.20, wind: 'LOW', rain: ['dry'], minTemp: 12, note: 'Lightweight shell; gated strictly to > 12°C.' }
       ],
       mid: [
-        { id: 'md-sweatshirt', name: 'Sweatshirt (Heavy Crew)', clo: 0.80, raglanNoBase: false },
-        { id: 'md-hoodie', name: 'Hoodie (Fleece)', clo: 0.70, raglanNoBase: false },
-        { id: 'md-raglan', name: 'Sweater (Raglan)', clo: 0.64, raglanNoBase: true },
-        { id: 'md-overshirt', name: 'Overshirt (Twill)', clo: 0.45, raglanNoBase: false },
-        { id: 'md-none', name: 'No Mid Layer', clo: 0.00, raglanNoBase: false }
-      ],
-      subMid: [
-        { id: 'sm-none', name: 'None', clo: 0.00 },
-        { id: 'sm-merino', name: 'Merino Grey', clo: 0.55 }
+        { id: 'none', name: 'No Mid Layer', clo: 0.00, isHooded: false, noBase: false, note: 'No mid-layer insulation.' },
+        { id: 'sweat_tiger', name: 'Sweatshirt (Tiger Varsity)', clo: 0.38, isHooded: false, noBase: false, note: 'Heavy fleece crew; wash inside out to protect graphic.' },
+        { id: 'hoodie_fleece', name: 'Hoodie (Fleece)', clo: 0.38, isHooded: true, noBase: false, note: 'Hooded fleece; blocked under Canvas Coat.' },
+        { id: 'sweater_raglan', name: 'Sweater (Raglan)', clo: 0.36, isHooded: false, noBase: true, note: 'LOCK: RAGLAN_SOLO (No Base). 30°C cold wool wash, flat dry.' },
+        { id: 'sweat_mustard', name: 'Sweatshirt (Mustard)', clo: 0.36, isHooded: false, noBase: false, note: 'Heavyweight crew sweatshirt.' },
+        { id: 'sweat_polobear', name: 'Sweatshirt (Polo Bear)', clo: 0.34, isHooded: false, noBase: false, note: 'Mid-heavy crew; wash inside out to protect print.' },
+        { id: 'hoodie_loopback', name: 'Hoodie (Loopback)', clo: 0.33, isHooded: true, noBase: false, note: 'Loopback cotton hood; blocked under Canvas Coat.' },
+        { id: 'sweat_cream', name: 'Sweatshirt (Cream)', clo: 0.30, isHooded: false, noBase: false, note: 'Midweight crew sweatshirt.' },
+        { id: 'qzip_doeskin', name: 'Quarter-Zip (Doeskin)', clo: 0.28, isHooded: false, noBase: false, note: 'Structured collar knit; layers cleanly under Canvas Coat.' },
+        { id: 'sweater_merino', name: 'Sweater (Merino Grey)', clo: 0.28, isHooded: false, noBase: false, note: 'Fine merino knit; 30°C cold wool wash, flat dry.' },
+        { id: 'hoodie_pique', name: 'Hoodie (Pique)', clo: 0.26, isHooded: true, noBase: false, note: 'Textured pique hood; blocked under Canvas Coat.' },
+        { id: 'overshirt_denim', name: 'Overshirt (Denim)', clo: 0.24, isHooded: false, noBase: false, note: 'Structured cotton twill overshirt.' },
+        { id: 'hooded_ck', name: 'Long-Sleeve Hooded Top (CK)', clo: 0.20, isHooded: true, noBase: false, note: 'Lightweight jersey hood; blocked under Canvas Coat.' },
+        { id: 'shirt_open', name: 'Shirt', clo: 0.19, isHooded: false, noBase: false, note: 'Worn open as warm-weather mid/outer layer (never base).' }
       ],
       base: [
-        { id: 'bs-thermal', name: 'Long-Sleeve (Thermal)', clo: 0.35 },
-        { id: 'bs-ls-cotton', name: 'Long-Sleeve (Cotton)', clo: 0.24 },
-        { id: 'bs-tee', name: 'T-Shirt (Cotton)', clo: 0.12 },
-        { id: 'bs-tee-sport', name: 'T-Shirt (Sports)', clo: 0.10 },
-        { id: 'bs-none', name: 'None (Bare Under Mid)', clo: 0.00 }
+        { id: 'none', name: 'None (Bare Under Mid)', clo: 0.00, note: 'Mandatory when Sweater (Raglan) is equipped.' },
+        { id: 'thermal_lifa', name: 'Thermal Base Layer', clo: 0.20, note: 'Helly Hansen LIFA polypropylene moisture-wicking base.' },
+        { id: 'tee_heavy', name: 'T-Shirt (Heavy)', clo: 0.18, note: 'Heavyweight cotton tee.' },
+        { id: 'ls_tee', name: 'Long-Sleeve Tee', clo: 0.18, note: 'Full-sleeve cotton base layer.' },
+        { id: 'tee_std', name: 'T-Shirt', clo: 0.12, note: 'Standard midweight cotton tee.' },
+        { id: 'tee_active', name: 'T-Shirt (Active)', clo: 0.08, note: 'COOLMAX / athletic moisture-transfer tee.' }
       ],
       lower: [
-        { id: 'lw-cargo', name: 'Cargo Pants (Ripstop)', clo: 0.30 },
-        { id: 'lw-jeans', name: 'Jeans (Selvedge Denim)', clo: 0.28 },
-        { id: 'lw-chinos', name: 'Chinos (Cotton Twill)', clo: 0.24 }
+        { id: 'joggers_camo', name: 'Joggers (Camo Fleece)', clo: 0.34, tag: 'LOUNGE', note: 'Heavy fleece joggers; indoor/lounge & casual cold rig.' },
+        { id: 'jeans_wash', name: 'Jeans (Wash)', clo: 0.30, tag: 'FIELD', note: 'Standard denim wash.' },
+        { id: 'joggers_dk', name: 'Joggers (Double-Knit)', clo: 0.28, tag: 'LOUNGE', note: 'Double-knit cotton blend; indoor/lounge tag.' },
+        { id: 'cargo_green', name: 'Cargo Pants (Green)', clo: 0.25, tag: 'FIELD', note: 'Utility ripstop/twill; refresh DWR after cold wash.' },
+        { id: 'chinos_olive', name: 'Chinos (Olive / Grey)', clo: 0.25, tag: 'FIELD', note: 'Tailored cotton twill trousers.' }
       ],
       footwear: [
-        { id: 'fw-boots', name: 'Boots (Waterproof Leather)', clo: 0.14 },
-        { id: 'fw-sneakers', name: 'Sneakers (Low-Top)', clo: 0.08 }
+        { id: 'boots', name: 'Boots', clo: 0.08, note: 'Timberland Earthkeepers Dark Brown.' },
+        { id: 'sneakers', name: 'Sneakers', clo: 0.04, note: 'Reebok Club C 85 Chalk.' }
       ]
     };
 
-    const INITIAL_MISSIONS = [
-      { id: 'm-001', code: '001', title: '001 - Inspect & reproof outer shell DWR', type: 'priority', cadence: '4W', completedAt: null, isNew: true, everCompleted: false, assignedAt: null, dueAt: null, expiredAt: null, clearAt: null },
-      { id: 'm-002', code: '002', title: '002 - Replace Philips round air purifier filter', type: 'priority', cadence: '12W', completedAt: null, isNew: true, everCompleted: false, assignedAt: null, dueAt: null, expiredAt: null, clearAt: null },
-      { id: 'm-011', code: '011', title: '011 - Put black & blue wheelie bins out', type: 'side', cadence: '1W', completedAt: null, isNew: true, everCompleted: false, assignedAt: null, dueAt: null, expiredAt: null, clearAt: null },
-      { id: 'm-012', code: '012', title: '012 - Put a cold wool wash on', type: 'side', cadence: '1W', completedAt: null, isNew: true, everCompleted: false, assignedAt: null, dueAt: null, expiredAt: null, clearAt: null },
-      { id: 'm-013', code: '013', title: '013 - Hang wet laundry on drying airer', type: 'side', cadence: '1W', completedAt: null, isNew: true, everCompleted: false, assignedAt: null, dueAt: null, expiredAt: null, clearAt: null },
-      { id: 'm-014', code: '014', title: '014 - Wash up dishes & wipe kitchen counters', type: 'side', cadence: '1D', completedAt: null, isNew: true, everCompleted: false, assignedAt: null, dueAt: null, expiredAt: null, clearAt: null }
-    ];
+    const SUB_MID_ITEM = { id: 'sweater_merino', name: 'Sweater (Merino Grey)', clo: 0.28 };
 
-    const INITIAL_SIDE_OPS_POOL = [
-      { id: 'p-101', code: '101', title: '101 - Take cardboard & glass recycling out', isNew: true, everCompleted: false },
-      { id: 'p-102', code: '102', title: '102 - Swap quarters bed sheets & pillowcases', isNew: true, everCompleted: false },
-      { id: 'p-103', code: '103', title: '103 - Condition waterproof leather field boots', isNew: true, everCompleted: false },
-      { id: 'p-104', code: '104', title: '104 - Recharge Kadet 9L power cell to 100%', isNew: true, everCompleted: false },
-      { id: 'p-105', code: '105', title: '105 - Descale electric kettle & coffee brewer', isNew: true, everCompleted: false },
-      { id: 'p-106', code: '106', title: '106 - Vacuum living room rug & hallway runner', isNew: true, everCompleted: false },
-      { id: 'p-107', code: '107', title: '107 - Restock trail electrolytes & snack rations', isNew: true, everCompleted: false },
-      { id: 'p-108', code: '108', title: '108 - Check tyre pressures & windscreen washer', isNew: true, everCompleted: false },
-      { id: 'p-109', code: '109', title: '109 - Clean bathroom mirror, sink & shower screen', isNew: true, everCompleted: false },
-      { id: 'p-110', code: '110', title: '110 - Sweep front porch & clear wet leaves', isNew: true, everCompleted: false },
-      { id: 'p-111', code: '111', title: '111 - Audit fridge staples & write grocery list', isNew: true, everCompleted: false },
-      { id: 'p-112', code: '112', title: '112 - Wipe down desk, monitor & mechanical keyboard', isNew: true, everCompleted: false },
-      { id: 'p-113', code: '113', title: '113 - Fold dry laundry & restock wardrobe drawers', isNew: true, everCompleted: false },
-      { id: 'p-114', code: '114', title: '114 - Sanitize Lepro switches, handles & keys', isNew: true, everCompleted: false },
-      { id: 'p-115', code: '115', title: '115 - Flush & refill insulated water canteen', isNew: true, everCompleted: false },
-      { id: 'p-116', code: '116', title: '116 - File weekly receipts & review budget ledger', isNew: true, everCompleted: false },
-      { id: 'p-117', code: '117', title: '117 - Brush lint & pilling off Merino wool knit', isNew: true, everCompleted: false },
-      { id: 'p-118', code: '118', title: '118 - Test smoke alarm & torch batteries', isNew: true, everCompleted: false },
-      { id: 'p-119', code: '119', title: '119 - Air out bedroom windows for 20 minutes', isNew: true, everCompleted: false },
-      { id: 'p-120', code: '120', title: '120 - Empty & rinse kitchen compost caddy', isNew: true, everCompleted: false }
-    ];
-
-    const DEFAULT_POUCH_ITEMS = [
-      { id: 'pk-keys', label: 'KEYS', packed: true },
-      { id: 'pk-card', label: 'CARD CASE', packed: true },
-      { id: 'pk-buds', label: 'EARBUDS', packed: true },
-      { id: 'pk-shades', label: 'SUNGLASSES', packed: false },
-      { id: 'pk-tool', label: 'MULTI-TOOL', packed: true },
-      { id: 'pk-power', label: 'POWER CELL', packed: false },
-      { id: 'pk-balm', label: 'LIP BALM', packed: true }
-    ];
-
-    const DEFAULT_DEPLOY_CHECKS = [
-      { id: 'dp-1', label: 'FRONT DOOR LOCKED & KEYS IN KADET 9L POUCH', checked: false },
-      { id: 'dp-2', label: 'LEPRO LIGHTS & APPLIANCES POWERED DOWN', checked: false },
-      { id: 'dp-3', label: 'SORTIE RIG CLO & PRECIPITATION TIER VERIFIED', checked: false },
-      { id: 'dp-4', label: 'PRIORITY & ASSIGNED SIDE OPS CHECKED', checked: false }
-    ];
-
-    /* =========================================================================
-       STATE MANAGEMENT & PERSISTENCE
-       ========================================================================= */
-    function safeLoadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return null;
-        return JSON.parse(raw);
-      } catch (err) {
-        return null;
-      }
-    }
-
-    function safeSaveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        // Safe fallback when storage is unavailable
-      }
-    }
-
-    function createInitialState() {
-      return {
-        currentRoute: 'briefing',
-        selectedHourId: '12:00',
-        rainTier: 'dry',
-        activityLevel: 'brisk',
-        personalColdBiasC: -3.0,
-        cloTolerance: 0.15,
-        rigCommitted: false,
-        cycleCount: 14,
-        selectedSlots: {
-          shell: 'sh-canvas',
-          mid: 'md-sweatshirt',
-          subMid: 'sm-none',
-          base: 'bs-tee',
-          lower: 'lw-jeans',
-          footwear: 'fw-boots'
+    const DEFAULT_STATE = {
+      view: 'briefing',
+      cycle: 14,
+      personalBias: -3.0,
+      cloTolerance: 0.15,
+      selectedHourIdx: 1,
+      selectedDayIdx: 0,
+      rainTier: 'dry',
+      activityTier: 'brisk',
+      rigCommitted: false,
+      subMidActive: false,
+      cycleOffset: 0,
+      codecTab: 'ops',
+      codecGearSlot: 'shell',
+      selectorSlot: null,
+      fiveDayForecast: [
+        {
+          day: 'SUN', date: '06 DEC', summary: 'CRISP OVERCAST', min: 3, max: 5, wind: '12-15MPH', rain: 'dry',
+          slots: [
+            { time: '09:00', temp: 3, cond: 'OVERCAST', rain: 'dry' },
+            { time: '12:00', temp: 4, cond: 'CRISP OVERCAST', rain: 'dry' },
+            { time: '15:00', temp: 5, cond: 'BRIGHT BREAKS', rain: 'dry' },
+            { time: '18:00', temp: 3, cond: 'CHILL MIST', rain: 'dry' }
+          ]
         },
-        missions: JSON.parse(JSON.stringify(INITIAL_MISSIONS)),
-        sideOpsPool: JSON.parse(JSON.stringify(INITIAL_SIDE_OPS_POOL)),
-        pouchItems: JSON.parse(JSON.stringify(DEFAULT_POUCH_ITEMS)),
-        deployChecks: JSON.parse(JSON.stringify(DEFAULT_DEPLOY_CHECKS))
-      };
-    }
-
-    let state = safeLoadState() || createInitialState();
-    let activeCodecTab = 'thermal';
-
-    if (!Array.isArray(state.missions)) state.missions = JSON.parse(JSON.stringify(INITIAL_MISSIONS));
-    if (!Array.isArray(state.sideOpsPool)) state.sideOpsPool = JSON.parse(JSON.stringify(INITIAL_SIDE_OPS_POOL));
-    if (!Array.isArray(state.pouchItems)) state.pouchItems = JSON.parse(JSON.stringify(DEFAULT_POUCH_ITEMS));
-    if (!Array.isArray(state.deployChecks)) state.deployChecks = JSON.parse(JSON.stringify(DEFAULT_DEPLOY_CHECKS));
-    if (!state.selectedSlots) state.selectedSlots = createInitialState().selectedSlots;
-    if (typeof state.personalColdBiasC !== 'number') state.personalColdBiasC = -3.0;
-    if (typeof state.cloTolerance !== 'number') state.cloTolerance = 0.15;
-
-    /* =========================================================================
-       MISSION LIFECYCLE, GRACE DEADLINES & EXPIRATION TIMERS
-       ========================================================================= */
-    // Next-cycle grace deadline: end of current day (00:00 tonight) + full next 24h cycle (00:00 day after next)
-    function getNextCycleGraceDeadline(nowMs) {
-      const midnightTonight = new Date(nowMs);
-      midnightTonight.setHours(24, 0, 0, 0);
-      return midnightTonight.getTime() + DAY_MS;
-    }
-
-    // Expired missions remain visible for 24h and clear at the following midnight (00:00)
-    function getNextMidnightAfter24Hours(expiredAtMs) {
-      const plus24h = new Date(expiredAtMs + DAY_MS);
-      plus24h.setHours(24, 0, 0, 0);
-      return plus24h.getTime();
-    }
-
-    function formatRemainingCompact(ms) {
-      if (ms <= 0) return '00H 00M';
-      const totalMins = Math.ceil(ms / 60000);
-      const hrs = Math.floor(totalMins / 60);
-      const mins = totalMins % 60;
-      return `${String(hrs).padStart(2, '0')}H ${String(mins).padStart(2, '0')}M`;
-    }
-
-    function getNextMissionCode() {
-      const used = new Set();
-      state.missions.forEach(m => { if (m.code) used.add(String(m.code)); });
-      state.sideOpsPool.forEach(p => { if (p.code) used.add(String(p.code)); });
-      for (let n = 121; n <= 999; n++) {
-        const candidate = String(n).padStart(3, '0');
-        if (!used.has(candidate)) return candidate;
-      }
-      return String(Math.floor(Math.random() * 800) + 150);
-    }
-
-    function processMissionLifecycle() {
-      const now = Date.now();
-      let changed = false;
-      const keptMissions = [];
-
-      for (const m of state.missions) {
-        if (!m.cadence) {
-          m.cadence = m.type === 'priority' ? '4W' : '1D';
+        {
+          day: 'MON', date: '07 DEC', summary: 'LIGHT DRIZZLE', min: 4, max: 7, wind: '14-18MPH', rain: 'drizzle',
+          slots: [
+            { time: '09:00', temp: 4, cond: 'DAMP MIST', rain: 'drizzle' },
+            { time: '12:00', temp: 6, cond: 'LIGHT DRIZZLE', rain: 'drizzle' },
+            { time: '15:00', temp: 7, cond: 'OVERCAST', rain: 'dry' },
+            { time: '18:00', temp: 5, cond: 'DRIZZLE', rain: 'drizzle' }
+          ]
+        },
+        {
+          day: 'TUE', date: '08 DEC', summary: 'STORM FRONT', min: 5, max: 8, wind: '22-28MPH', rain: 'storm',
+          slots: [
+            { time: '09:00', temp: 5, cond: 'SQUALLS', rain: 'storm' },
+            { time: '12:00', temp: 7, cond: 'HEAVY RAIN', rain: 'storm' },
+            { time: '15:00', temp: 8, cond: 'GUSTY SHOWERS', rain: 'drizzle' },
+            { time: '18:00', temp: 5, cond: 'CLEARING', rain: 'dry' }
+          ]
+        },
+        {
+          day: 'WED', date: '09 DEC', summary: 'COLD CLEAR', min: 1, max: 4, wind: '8-11MPH', rain: 'dry',
+          slots: [
+            { time: '09:00', temp: 1, cond: 'FROST CLEAR', rain: 'dry' },
+            { time: '12:00', temp: 3, cond: 'CRISP SUN', rain: 'dry' },
+            { time: '15:00', temp: 4, cond: 'CLEAR', rain: 'dry' },
+            { time: '18:00', temp: 1, cond: 'HARD FROST', rain: 'dry' }
+          ]
+        },
+        {
+          day: 'THU', date: '10 DEC', summary: 'MILD BREEZE', min: 6, max: 11, wind: '10-14MPH', rain: 'dry',
+          slots: [
+            { time: '09:00', temp: 6, cond: 'PARTLY CLOUDY', rain: 'dry' },
+            { time: '12:00', temp: 9, cond: 'MILD SUN', rain: 'dry' },
+            { time: '15:00', temp: 11, cond: 'BREEZY MILD', rain: 'dry' },
+            { time: '18:00', temp: 7, cond: 'OVERCAST', rain: 'dry' }
+          ]
         }
-
-        // 1. 24-hour deactivation cooldown after completion -> reactivate without dot
-        if (m.completedAt !== null) {
-          if (now - m.completedAt >= DAY_MS) {
-            m.completedAt = null;
-            m.isNew = false;
-            m.everCompleted = true;
-            m.assignedAt = null;
-            m.dueAt = null;
-            m.expiredAt = null;
-            m.clearAt = null;
-            keptMissions.push(m);
-            changed = true;
-          } else {
-            keptMissions.push(m);
-          }
-          continue;
-        }
-
-        // 2. Expired missions clear at midnight after 24 hours
-        if (m.expiredAt !== null) {
-          if (m.clearAt && now >= m.clearAt) {
-            const existsInPool = state.sideOpsPool.some(p => p.code === m.code);
-            if (!existsInPool && m.type !== 'priority') {
-              state.sideOpsPool.push({
-                id: 'p-' + m.code,
-                code: m.code,
-                title: m.title,
-                isNew: false,
-                everCompleted: Boolean(m.everCompleted)
-              });
-              state.sideOpsPool.sort((a, b) => a.code.localeCompare(b.code));
-            }
-            changed = true;
-            continue;
-          }
-          keptMissions.push(m);
-          continue;
-        }
-
-        // 3. Assigned missions past deadline transition into 24h expired state
-        if (m.dueAt !== null && now >= m.dueAt) {
-          m.expiredAt = now;
-          m.clearAt = getNextMidnightAfter24Hours(now);
-          keptMissions.push(m);
-          changed = true;
-          continue;
-        }
-
-        keptMissions.push(m);
-      }
-
-      if (changed) {
-        state.missions = keptMissions;
-        safeSaveState();
-      }
-    }
-
-    /* =========================================================================
-       THERMAL & CLO OUTFIT CALCULATOR
-       ========================================================================= */
-    function getActiveHour() {
-      return WILTON_HOURLY_FORECAST.find(h => h.id === state.selectedHourId) || WILTON_HOURLY_FORECAST[1];
-    }
-
-    function calculateThermalTelemetry() {
-      const hour = getActiveHour();
-      const windChillPenalty = Math.max(0, (hour.windMph - 5) * 0.14);
-      const rainPenalty = state.rainTier === 'storm' ? 1.8 : state.rainTier === 'drizzle' ? 0.8 : 0.0;
-      const effectiveTempC = +(hour.tempC - windChillPenalty - rainPenalty + state.personalColdBiasC).toFixed(1);
-
-      const activityOffset = state.activityLevel === 'high' ? -0.45 : state.activityLevel === 'brisk' ? -0.18 : 0.12;
-      const rawTarget = 2.08 - (effectiveTempC * 0.065) + activityOffset;
-      const targetClo = +Math.max(0.65, Math.min(3.10, rawTarget)).toFixed(2);
-
-      const midItem = WARDROBE_CATALOG.mid.find(i => i.id === state.selectedSlots.mid) || WARDROBE_CATALOG.mid[0];
-      const raglanLockActive = Boolean(midItem && midItem.raglanNoBase);
-      if (raglanLockActive && state.selectedSlots.base !== 'bs-none') {
-        state.selectedSlots.base = 'bs-none';
-      }
-
-      const shellItem = WARDROBE_CATALOG.shell.find(i => i.id === state.selectedSlots.shell) || WARDROBE_CATALOG.shell[0];
-      const subMidItem = WARDROBE_CATALOG.subMid.find(i => i.id === state.selectedSlots.subMid) || WARDROBE_CATALOG.subMid[0];
-      const baseItem = WARDROBE_CATALOG.base.find(i => i.id === state.selectedSlots.base) || WARDROBE_CATALOG.base[0];
-      const lowerItem = WARDROBE_CATALOG.lower.find(i => i.id === state.selectedSlots.lower) || WARDROBE_CATALOG.lower[0];
-      const footwearItem = WARDROBE_CATALOG.footwear.find(i => i.id === state.selectedSlots.footwear) || WARDROBE_CATALOG.footwear[0];
-
-      const subMidEffectiveClo = +(subMidItem.clo * 0.85).toFixed(2);
-      const rigClo = +(
-        shellItem.clo +
-        midItem.clo +
-        subMidEffectiveClo +
-        baseItem.clo +
-        lowerItem.clo +
-        footwearItem.clo
-      ).toFixed(2);
-
-      const deltaClo = +(rigClo - targetClo).toFixed(2);
-      const rainCompatible = shellItem.rain.includes(state.rainTier);
-      const tol = state.cloTolerance;
-
-      let statusLabel = 'OPTIMAL THERMAL BALANCE';
-      let statusTone = 'optimal';
-      if (!rainCompatible) {
-        statusLabel = `SHELL INADEQUATE (${state.rainTier.toUpperCase()})`;
-        statusTone = 'warn';
-      } else if (deltaClo < -tol) {
-        statusLabel = `UNDER-INSULATED (${deltaClo.toFixed(2)} CLO)`;
-        statusTone = 'warn';
-      } else if (deltaClo > tol + 0.12) {
-        statusLabel = `OVER-INSULATED (+${deltaClo.toFixed(2)} CLO)`;
-        statusTone = 'warn';
-      }
-
-      return {
-        hour,
-        effectiveTempC,
-        targetClo,
-        rigClo,
-        deltaClo,
-        raglanLockActive,
-        rainCompatible,
-        statusLabel,
-        statusTone,
-        items: { shellItem, midItem, subMidItem, subMidEffectiveClo, baseItem, lowerItem, footwearItem }
-      };
-    }
-
-    /* =========================================================================
-       INTERACTIVE ACTIONS
-       ========================================================================= */
-    const ROUTE_ORDER = ['briefing', 'missions', 'sortie-prep', 'deploy'];
-
-    function navigateTo(route) {
-      state.currentRoute = route;
-      safeSaveState();
-      renderApp();
-    }
-
-    function selectForecastHour(hourId) {
-      state.selectedHourId = hourId;
-      const found = WILTON_HOURLY_FORECAST.find(h => h.id === hourId);
-      if (found) state.rainTier = found.defaultRain;
-      state.rigCommitted = false;
-      safeSaveState();
-      renderApp();
-    }
-
-    function setRainTier(tier) {
-      state.rainTier = tier;
-      state.rigCommitted = false;
-      safeSaveState();
-      renderApp();
-    }
-
-    function setActivityLevel(level) {
-      state.activityLevel = level;
-      state.rigCommitted = false;
-      safeSaveState();
-      renderApp();
-    }
-
-    function adjustColdBias(delta) {
-      state.personalColdBiasC = +Math.max(-10.0, Math.min(4.0, state.personalColdBiasC + delta)).toFixed(1);
-      state.rigCommitted = false;
-      safeSaveState();
-      renderCodecBody();
-      renderApp();
-    }
-
-    function adjustCloTolerance(delta) {
-      state.cloTolerance = +Math.max(0.05, Math.min(0.60, state.cloTolerance + delta)).toFixed(2);
-      safeSaveState();
-      renderCodecBody();
-      renderApp();
-    }
-
-    function cycleSlot(slotKey) {
-      if (slotKey === 'base') {
-        const midItem = WARDROBE_CATALOG.mid.find(i => i.id === state.selectedSlots.mid);
-        if (midItem && midItem.raglanNoBase) return;
-      }
-      const list = WARDROBE_CATALOG[slotKey];
-      if (!list || !list.length) return;
-      const idx = list.findIndex(i => i.id === state.selectedSlots[slotKey]);
-      const nextItem = list[(idx + 1) % list.length];
-      state.selectedSlots[slotKey] = nextItem.id;
-
-      if (slotKey === 'mid' && nextItem.raglanNoBase) {
-        state.selectedSlots.base = 'bs-none';
-      }
-      state.rigCommitted = false;
-      safeSaveState();
-      renderApp();
-    }
-
-    function selectSlotItem(slotKey, itemId) {
-      if (slotKey === 'base') {
-        const midItem = WARDROBE_CATALOG.mid.find(i => i.id === state.selectedSlots.mid);
-        if (midItem && midItem.raglanNoBase) return;
-      }
-      const list = WARDROBE_CATALOG[slotKey];
-      if (!list || !list.length) return;
-      const chosen = list.find(i => i.id === itemId);
-      if (!chosen) return;
-      state.selectedSlots[slotKey] = chosen.id;
-
-      if (slotKey === 'mid' && chosen.raglanNoBase) {
-        state.selectedSlots.base = 'bs-none';
-      }
-      state.rigCommitted = false;
-      safeSaveState();
-      renderApp();
-    }
-
-    function toggleSubMid() {
-      state.selectedSlots.subMid = state.selectedSlots.subMid === 'sm-merino' ? 'sm-none' : 'sm-merino';
-      state.rigCommitted = false;
-      safeSaveState();
-      renderApp();
-    }
-
-    function autoFitRig() {
-      const telemetry = calculateThermalTelemetry();
-      const target = telemetry.targetClo;
-      const validShells = WARDROBE_CATALOG.shell.filter(s => s.rain.includes(state.rainTier));
-      let bestCombo = null;
-      let bestDiff = Infinity;
-
-      for (const sh of validShells) {
-        for (const md of WARDROBE_CATALOG.mid) {
-          const bases = md.raglanNoBase ? WARDROBE_CATALOG.base.filter(b => b.id === 'bs-none') : WARDROBE_CATALOG.base;
-          for (const bs of bases) {
-            for (const lw of WARDROBE_CATALOG.lower) {
-              for (const fw of WARDROBE_CATALOG.footwear) {
-                for (const sm of WARDROBE_CATALOG.subMid) {
-                  const total = sh.clo + md.clo + +(sm.clo * 0.85).toFixed(2) + bs.clo + lw.clo + fw.clo;
-                  const diff = Math.abs(total - target);
-                  if (diff < bestDiff) {
-                    bestDiff = diff;
-                    bestCombo = {
-                      shell: sh.id,
-                      mid: md.id,
-                      subMid: sm.id,
-                      base: bs.id,
-                      lower: lw.id,
-                      footwear: fw.id
-                    };
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-
-      if (bestCombo) {
-        state.selectedSlots = bestCombo;
-        state.rigCommitted = false;
-        safeSaveState();
-        renderApp();
-      }
-    }
-
-    function cycleNextPresetRig() {
-      cycleSlot('mid');
-    }
-
-    function commitRig() {
-      state.rigCommitted = true;
-      safeSaveState();
-      renderApp();
-    }
-
-    function togglePouchItem(itemId) {
-      const item = state.pouchItems.find(p => p.id === itemId);
-      if (!item) return;
-      item.packed = !item.packed;
-      safeSaveState();
-      renderApp();
-      renderCodecBody();
-    }
-
-    function addPouchItemFromCodec() {
-      const input = document.getElementById('codec-new-pouch-input');
-      if (!input) return;
-      const clean = input.value.trim().toUpperCase();
-      if (!clean) return;
-      state.pouchItems.push({
-        id: 'pk-' + Date.now(),
-        label: clean,
-        packed: true
-      });
-      input.value = '';
-      safeSaveState();
-      renderCodecBody();
-      renderApp();
-    }
-
-    function removePouchItem(itemId) {
-      state.pouchItems = state.pouchItems.filter(p => p.id !== itemId);
-      safeSaveState();
-      renderCodecBody();
-      renderApp();
-    }
-
-    function cyclePriorityCadence(missionId) {
-      const m = state.missions.find(item => item.id === missionId);
-      if (!m) return;
-      const current = m.cadence || '4W';
-      const idx = PRIORITY_CADENCE_PRESETS.indexOf(current);
-      m.cadence = PRIORITY_CADENCE_PRESETS[(idx + 1) % PRIORITY_CADENCE_PRESETS.length];
-      safeSaveState();
-      renderApp();
-      renderCodecBody();
-    }
-
-    function addMissionFromEditor() {
-      const titleInput = document.getElementById('editor-mission-title');
-      const typeSelect = document.getElementById('editor-mission-type');
-      const cadenceSelect = document.getElementById('editor-mission-cadence');
-      if (!titleInput || !typeSelect) return;
-
-      const rawTitle = titleInput.value.trim();
-      if (!rawTitle) return;
-
-      const code = getNextMissionCode();
-      const formattedTitle = /^\d{3}\s*-/.test(rawTitle) ? rawTitle : `${code} - ${rawTitle}`;
-      const type = typeSelect.value === 'priority' ? 'priority' : 'side';
-      const cadence = type === 'priority' ? (cadenceSelect ? cadenceSelect.value : '4W') : '1D';
-
-      if (type === 'side' && document.getElementById('editor-send-to-pool')?.checked) {
-        state.sideOpsPool.push({
-          id: 'p-' + code + '-' + Date.now(),
-          code,
-          title: formattedTitle,
-          isNew: true,
-          everCompleted: false
-        });
-      } else {
-        state.missions.push({
-          id: 'm-' + code + '-' + Date.now(),
-          code,
-          title: formattedTitle,
-          type,
-          cadence,
-          completedAt: null,
-          isNew: true,
-          everCompleted: false,
-          assignedAt: null,
-          dueAt: type === 'side' ? getNextCycleGraceDeadline(Date.now()) : null,
-          expiredAt: null,
-          clearAt: null
-        });
-      }
-
-      titleInput.value = '';
-      safeSaveState();
-      renderCodecBody();
-      renderApp();
-    }
-
-    function renameMissionItem(missionId, newTitle) {
-      const m = state.missions.find(item => item.id === missionId);
-      if (!m) return;
-      const clean = newTitle.trim();
-      if (!clean) return;
-      m.title = clean;
-      safeSaveState();
-      renderApp();
-    }
-
-    function deleteMissionItem(missionId) {
-      state.missions = state.missions.filter(item => item.id !== missionId);
-      safeSaveState();
-      renderCodecBody();
-      renderApp();
-    }
-
-    function deletePoolItem(poolId) {
-      state.sideOpsPool = state.sideOpsPool.filter(item => item.id !== poolId);
-      safeSaveState();
-      renderCodecBody();
-      renderApp();
-    }
-
-    function toggleMissionComplete(missionId) {
-      const m = state.missions.find(item => item.id === missionId);
-      if (!m) return;
-      const now = Date.now();
-
-      if (m.completedAt === null) {
-        m.completedAt = now;
-        m.isNew = false;
-        m.everCompleted = true;
-        m.expiredAt = null;
-        m.clearAt = null;
-
-        // Permanently clear new indicator dot from matching standby pool record
-        const poolMatch = state.sideOpsPool.find(p => p.code === m.code);
-        if (poolMatch) {
-          poolMatch.isNew = false;
-          poolMatch.everCompleted = true;
-        }
-      } else {
-        m.completedAt = null;
-      }
-
-      safeSaveState();
-      renderApp();
-    }
-
-    function deployFromSideOpsPool(poolId) {
-      const idx = state.sideOpsPool.findIndex(p => p.id === poolId);
-      if (idx === -1) return;
-      const [picked] = state.sideOpsPool.splice(idx, 1);
-      const now = Date.now();
-      const dueAt = getNextCycleGraceDeadline(now);
-
-      state.missions.push({
-        id: 'm-' + picked.code + '-' + now,
-        code: picked.code,
-        title: picked.title,
-        type: 'side',
-        cadence: '1D',
-        completedAt: null,
-        isNew: !picked.everCompleted && Boolean(picked.isNew),
-        everCompleted: Boolean(picked.everCompleted),
-        assignedAt: now,
-        dueAt: dueAt,
-        expiredAt: null,
-        clearAt: null
-      });
-
-      safeSaveState();
-      renderApp();
-    }
-
-    function toggleDeployCheck(checkId) {
-      const item = state.deployChecks.find(c => c.id === checkId);
-      if (!item) return;
-      item.checked = !item.checked;
-      safeSaveState();
-      renderApp();
-    }
-
-    function executeFieldDeploy() {
-      state.cycleCount += 1;
-      state.deployChecks.forEach(c => { c.checked = false; });
-      safeSaveState();
-      navigateTo('briefing');
-    }
-
-    function setCodecTab(tabName) {
-      activeCodecTab = tabName;
-      const tabs = ['thermal', 'editors', 'pouch'];
-      tabs.forEach(t => {
-        const btn = document.getElementById('codec-tab-' + t);
-        if (!btn) return;
-        if (t === tabName) {
-          btn.className = 'py-2 text-cyan-200 border-b-2 border-cyan-300 bg-cyan-500/10 cursor-pointer';
-        } else {
-          btn.className = 'py-2 text-cyan-300/70 border-b-2 border-transparent hover:text-cyan-100 cursor-pointer';
-        }
-      });
-      renderCodecBody();
-    }
-
-    function renderCodecBody() {
-      const body = document.getElementById('codec-body');
-      if (!body) return;
-      const telemetry = calculateThermalTelemetry();
-
-      if (activeCodecTab === 'thermal') {
-        body.innerHTML = `
-          <div class="bg-[#071920] border border-cyan-400/20 p-3 space-y-2.5">
-            <div class="flex items-center justify-between font-mono-tech text-[11px] text-cyan-300">
-              <span>PERSONAL COLD BIAS (WILTON)</span>
-              <span class="text-white font-semibold">${state.personalColdBiasC > 0 ? '+' : ''}${state.personalColdBiasC.toFixed(1)}°C</span>
-            </div>
-            <div class="grid grid-cols-4 gap-1.5 font-mono-tech text-[11px]">
-              <button type="button" onclick="adjustColdBias(-0.5)" class="idroid-btn py-1.5 cursor-pointer">-0.5°C</button>
-              <button type="button" onclick="adjustColdBias(0.5)" class="idroid-btn py-1.5 cursor-pointer">+0.5°C</button>
-              <button type="button" onclick="state.personalColdBiasC=-3.0;safeSaveState();renderCodecBody();renderApp();" class="idroid-btn py-1.5 cursor-pointer">DEF -3.0</button>
-              <button type="button" onclick="state.personalColdBiasC=0;safeSaveState();renderCodecBody();renderApp();" class="idroid-btn py-1.5 cursor-pointer">0.0°C</button>
-            </div>
-          </div>
-
-          <div class="bg-[#071920] border border-cyan-400/20 p-3 space-y-2.5">
-            <div class="flex items-center justify-between font-mono-tech text-[11px] text-cyan-300">
-              <span>CLO COMFORT TOLERANCE (±)</span>
-              <span class="text-amber-300 font-semibold">±${state.cloTolerance.toFixed(2)} CLO</span>
-            </div>
-            <div class="grid grid-cols-3 gap-1.5 font-mono-tech text-[11px]">
-              <button type="button" onclick="adjustCloTolerance(-0.05)" class="idroid-btn py-1.5 cursor-pointer">-0.05 CLO</button>
-              <button type="button" onclick="adjustCloTolerance(0.05)" class="idroid-btn py-1.5 cursor-pointer">+0.05 CLO</button>
-              <button type="button" onclick="state.cloTolerance=0.15;safeSaveState();renderCodecBody();renderApp();" class="idroid-btn py-1.5 cursor-pointer">DEF ±0.15</button>
-            </div>
-          </div>
-
-          <div class="bg-[#071920] border border-cyan-400/20 p-3 font-mono-tech text-[11px] space-y-1 text-cyan-100/85">
-            <div>ACTIVE WINDOW: ${telemetry.hour.time} (${telemetry.hour.tempC}°C · ${telemetry.hour.windMph}MPH)</div>
-            <div>EFFECTIVE TEMP: ${telemetry.effectiveTempC}°C · TARGET ${telemetry.targetClo.toFixed(2)} CLO · RIG ${telemetry.rigClo.toFixed(2)} CLO</div>
-          </div>
-        `;
-        return;
-      }
-
-      if (activeCodecTab === 'editors') {
-        body.innerHTML = `
-          <div class="bg-[#071920] border border-cyan-400/25 p-3 space-y-2">
-            <div class="font-mono-tech text-[11px] text-cyan-300">ADD NEW MISSION / OP</div>
-            <input
-              id="editor-mission-title"
-              type="text"
-              placeholder="e.g. Inspect strut vents or Clean boots"
-              class="w-full bg-[#0e2b33] border border-cyan-400/35 px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-300"
-            />
-            <div class="grid grid-cols-2 gap-1.5 font-mono-tech text-[11px]">
-              <select id="editor-mission-type" class="bg-[#0e2b33] border border-cyan-400/35 px-2 py-1.5 text-cyan-100">
-                <option value="side">SIDE OP</option>
-                <option value="priority">PRIORITY OP (PER-OP CADENCE)</option>
-              </select>
-              <select id="editor-mission-cadence" class="bg-[#0e2b33] border border-amber-400/40 px-2 py-1.5 text-amber-200">
-                ${PRIORITY_CADENCE_PRESETS.map(c => `<option value="${c}" ${c === '4W' ? 'selected' : ''}>CADENCE: ${c}</option>`).join('')}
-              </select>
-            </div>
-            <div class="flex items-center justify-between pt-1">
-              <label class="flex items-center gap-2 font-mono-tech text-[11px] text-cyan-200/80 cursor-pointer">
-                <input id="editor-send-to-pool" type="checkbox" class="fox-checkbox" />
-                <span>STAGE TO STANDBY POOL</span>
-              </label>
-              <button type="button" onclick="addMissionFromEditor()" class="idroid-btn-cyan-active px-3 py-1.5 font-mono-tech text-[11px] cursor-pointer">
-                + ADD OP
-              </button>
-            </div>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="font-mono-tech text-[11px] text-amber-300">ACTIVE MISSIONS &amp; PER-OP CADENCES (${state.missions.length})</div>
-            ${state.missions.map(m => `
-              <div class="flex items-center justify-between gap-1.5 bg-[#071920] border border-cyan-400/15 px-2 py-1.5">
-                <input
-                  type="text"
-                  value="${m.title.replace(/"/g, '&quot;')}"
-                  onchange="renameMissionItem('${m.id}', this.value)"
-                  class="flex-1 min-w-0 bg-transparent text-xs ${m.type === 'priority' ? 'text-amber-300' : 'text-slate-100'} focus:outline-none"
-                />
-                ${m.type === 'priority' ? `
-                  <button
-                    type="button"
-                    onclick="cyclePriorityCadence('${m.id}')"
-                    class="px-2 py-0.5 border border-amber-400/50 bg-amber-500/15 font-mono-tech text-[10px] text-amber-300 cursor-pointer shrink-0"
-                  >
-                    ${m.cadence || '4W'}
-                  </button>
-                ` : '<span class="font-mono-tech text-[10px] text-cyan-300/65 shrink-0">SIDE</span>'}
-                <button type="button" onclick="deleteMissionItem('${m.id}')" class="px-1.5 py-0.5 font-mono-tech text-[10px] text-rose-300 border border-rose-400/30 cursor-pointer shrink-0">
-                  DEL
-                </button>
-              </div>
-            `).join('')}
-          </div>
-
-          <div class="space-y-1.5 pt-1">
-            <div class="font-mono-tech text-[11px] text-cyan-300/80">STANDBY POOL ITEMS (${state.sideOpsPool.length})</div>
-            ${state.sideOpsPool.map(p => `
-              <div class="flex items-center justify-between gap-2 bg-[#071920] border border-cyan-400/15 px-2 py-1">
-                <span class="text-xs text-slate-200 truncate">${p.title}</span>
-                <button type="button" onclick="deletePoolItem('${p.id}')" class="px-1.5 py-0.5 font-mono-tech text-[10px] text-rose-300 border border-rose-400/30 cursor-pointer shrink-0">
-                  DEL
-                </button>
-              </div>
-            `).join('')}
-          </div>
-        `;
-        return;
-      }
-
-      body.innerHTML = `
-        <div class="bg-[#071920] border border-cyan-400/20 p-3 space-y-2">
-          <div class="font-mono-tech text-[11px] text-cyan-300">KADET 9L POUCH ITEMS</div>
-          <div class="flex gap-1.5">
-            <input
-              id="codec-new-pouch-input"
-              type="text"
-              placeholder="NEW POUCH ITEM..."
-              class="flex-1 bg-[#0e2b33] border border-cyan-400/35 px-2.5 py-1.5 font-mono-tech text-xs text-white focus:outline-none"
-            />
-            <button type="button" onclick="addPouchItemFromCodec()" class="idroid-btn-cyan-active px-3 py-1.5 font-mono-tech text-[11px] cursor-pointer">
-              + ADD
-            </button>
-          </div>
-          <div class="space-y-1 pt-1">
-            ${state.pouchItems.map(item => `
-              <div class="flex items-center justify-between bg-[#0e2b33]/75 border border-cyan-400/15 px-2.5 py-1.5 font-mono-tech text-[11px]">
-                <button type="button" onclick="togglePouchItem('${item.id}')" class="text-left ${item.packed ? 'text-cyan-200' : 'text-slate-400'} cursor-pointer">
-                  [${item.packed ? 'X' : ' '}] ${item.label}
-                </button>
-                <button type="button" onclick="removePouchItem('${item.id}')" class="text-rose-300 text-[10px] cursor-pointer">
-                  DEL
-                </button>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="pt-2 border-t border-cyan-400/20 flex justify-between items-center">
-          <button type="button" onclick="triggerPwaInstall()" class="idroid-btn px-2.5 py-1.5 font-mono-tech text-[11px] text-cyan-200 cursor-pointer">
-            ${deferredInstallPrompt ? '⬇ INSTALL APP' : (isStandalonePwa() ? '✓ INSTALLED' : '⬇ CHROME INSTALL')}
-          </button>
-          <button type="button" onclick="resetTerminalData()" class="font-mono-tech text-[11px] text-rose-300 hover:text-rose-200 underline cursor-pointer">
-            RESET MEMORY
-          </button>
-          <button type="button" onclick="toggleCodecModal(false)" class="idroid-btn-cyan-active px-3 py-1.5 font-mono-tech text-xs cursor-pointer">
-            DONE
-          </button>
-        </div>
-        <div id="pwa-install-hint" class="font-mono-tech text-[10px] text-cyan-200/80 bg-[#071920] border border-cyan-400/20 px-2.5 py-1.5 hidden"></div>
-      `;
-    }
-
-    function toggleCodecModal(force) {
-      const modal = document.getElementById('codec-modal');
-      if (!modal) return;
-      const shouldShow = typeof force === 'boolean' ? force : modal.classList.contains('hidden');
-      if (shouldShow) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        renderCodecBody();
-      } else {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    function resetTerminalData() {
-      state = createInitialState();
-      safeSaveState();
-      toggleCodecModal(false);
-      renderApp();
-    }
-
-    /* =========================================================================
-       PWA / CHROME INSTALLABILITY (MANIFEST + SERVICE WORKER + INSTALL PROMPT)
-       ========================================================================= */
-    let deferredInstallPrompt = null;
-
-    function isStandalonePwa() {
-      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    }
-
-    function initPwaCapabilities() {
-      // 1. Generate high-contrast SVG icon for Chrome / Android / iOS home screen
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <rect width="512" height="512" rx="96" fill="#0e2b33"/>
-        <rect x="28" y="28" width="456" height="456" rx="76" fill="none" stroke="#22d3ee" stroke-width="12" stroke-opacity="0.6"/>
-        <polygon points="256,88 424,256 256,424 88,256" fill="#071920" stroke="#22d3ee" stroke-width="14"/>
-        <path d="M148 164l62 48 46-20 46 20 62-48-20 116-88 102-88-102-20-116zm70 88l-16 20 30 11-3-31zm76 0l-11 31 30-11-19-20z" fill="#22d3ee"/>
-      </svg>`;
-      const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-
-      const iconLink = document.getElementById('pwa-icon-link');
-      const appleIconLink = document.getElementById('pwa-apple-icon-link');
-      if (iconLink) iconLink.href = iconDataUrl;
-      if (appleIconLink) appleIconLink.href = iconDataUrl;
-
-      // 2. Attach dynamic Web App Manifest via Blob URL
-      const startUrl = window.location.href.split('#')[0];
-      const manifestObj = {
-        name: 'FOX-OPS // iDROID VER 3.02',
-        short_name: 'FOX-OPS',
-        description: 'Tactical Field, Thermal Clo & Sortie Terminal',
-        start_url: startUrl,
-        scope: './',
-        display: 'standalone',
-        orientation: 'portrait',
-        background_color: '#0e2b33',
-        theme_color: '#0e2b33',
-        icons: [
-          { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-          { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-        ]
-      };
-
+      ],
+      loadout: {
+        shell: 'padded_bomber',
+        mid: 'sweat_tiger',
+        base: 'tee_std',
+        lower: 'jeans_wash',
+        footwear: 'boots'
+      },
+      pouch: [
+        { id: 'keys', label: 'KEYS', packed: true },
+        { id: 'card', label: 'CARD CASE', packed: true },
+        { id: 'earbuds', label: 'EARBUDS', packed: true },
+        { id: 'sunglasses', label: 'SUNGLASSES', packed: false },
+        { id: 'multitool', label: 'MULTI-TOOL', packed: true },
+        { id: 'powercell', label: 'POWER CELL', packed: false },
+        { id: 'lipbalm', label: 'LIP BALM', packed: true }
+      ],
+      priorityOps: [
+        { id: '001', title: 'Inspect & reproof Canvas Coat / Cargo DWR', cadence: '4W', done: false },
+        { id: '002', title: 'Replace Philips round air purifier filter', cadence: '12W', done: false }
+      ],
+      activeSideOps: [
+        { id: '011', title: 'Put black & blue wheelie bins out', done: false },
+        { id: '012', title: '30°C cold wool wash: Merino Grey & Raglan', done: false },
+        { id: '013', title: 'Flat dry merino & air-dry DWR shell on airer', done: false },
+        { id: '014', title: 'Wash up dishes & wipe kitchen counters', done: false },
+        { id: '015', title: 'Restock Kadet 9L pouch & stage Timberland Boots', done: false },
+        { id: '016', title: 'Prep thermal base & check Wilton forecast', done: false },
+        { id: '017', title: 'Brush & cedar-tree Timberland Earthkeepers', done: false },
+        { id: '018', title: 'Verify 10,000mm Waterproof Coat zip & storm flap', done: false }
+      ],
+      poolSideOps: [
+        { id: '101', title: 'Take cardboard & glass recycling out' },
+        { id: '102', title: 'Swap quarters bed sheets & pillowcases' },
+        { id: '103', title: 'Condition Timberland Earthkeepers dark brown' },
+        { id: '104', title: 'Recharge Kadet 9L power cell to 100%' },
+        { id: '105', title: 'Descale electric kettle & coffee brewer' },
+        { id: '106', title: 'Vacuum living room rug & hallway runner' }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
       try {
-        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const manifestUrl = URL.createObjectURL(manifestBlob);
-        const manifestLink = document.getElementById('pwa-manifest-link');
-        if (manifestLink) manifestLink.href = manifestUrl;
-      } catch (e) {
-        // Ignore if Blob URLs are restricted in sandbox
+        const saved = localStorage.getItem('fox_ops_state_v4');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.customWardrobe) {
+            Object.keys(WARDROBE).forEach(k => {
+              if (Array.isArray(parsed.customWardrobe[k])) {
+                WARDROBE[k] = parsed.customWardrobe[k];
+              }
+            });
+          }
+          return {
+            ...DEFAULT_STATE,
+            ...parsed,
+            view: 'briefing',
+            selectorSlot: null
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          ...state,
+          customWardrobe: WARDROBE,
+          selectorSlot: null
+        };
+        localStorage.setItem('fox_ops_state_v4', JSON.stringify(toSave));
+      } catch (e) {}
+    }
+
+    function showToast() {
+      // Toasts disabled
+    }
+
+    /* -------------------------------------------------------------------------
+       1. PWA MANIFEST, CANVAS PNG ICONS & SERVICE WORKER (CHROME INSTALLABLE)
+    -------------------------------------------------------------------------- */
+    let deferredInstallPrompt = null;
+    let pwaInstallStatus = 'READY';
+
+    function renderFoxEmblemToCanvas(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
+
+      const pad = Math.round(size * 0.05);
+      const radius = Math.round(size * 0.18);
+
+      // Slate-teal rounded square backdrop
+      ctx.fillStyle = '#0b242b';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, radius);
+      ctx.fill();
+
+      // Subtle fine grid inside app icon
+      ctx.strokeStyle = 'rgba(69, 179, 204, 0.14)';
+      ctx.lineWidth = Math.max(1, Math.round(size / 128));
+      const step = Math.max(16, Math.round(size / 16));
+      for (let x = pad; x < size - pad; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, pad);
+        ctx.lineTo(x, size - pad);
+        ctx.stroke();
+      }
+      for (let y = pad; y < size - pad; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(pad, y);
+        ctx.lineTo(size - pad, y);
+        ctx.stroke();
       }
 
-      // 3. Register lightweight inline Service Worker for Chrome installability & offline shell
-      if ('serviceWorker' in navigator) {
-        try {
+      // Outer tactical border
+      ctx.strokeStyle = '#45b3cc';
+      ctx.lineWidth = Math.max(3, Math.round(size / 42));
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, Math.max(12, radius - pad));
+      ctx.stroke();
+
+      // Diamond reticle
+      const cx = size / 2;
+      const cy = size / 2;
+      const d = size * 0.27;
+      ctx.strokeStyle = '#67c7dc';
+      ctx.lineWidth = Math.max(2.5, Math.round(size / 54));
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - d);
+      ctx.lineTo(cx + d, cy);
+      ctx.lineTo(cx, cy + d);
+      ctx.lineTo(cx - d, cy);
+      ctx.closePath();
+      ctx.stroke();
+
+      // FOX-OPS angular emblem in cyan
+      ctx.fillStyle = '#67c7dc';
+      const s = size * 0.16;
+      ctx.beginPath();
+      ctx.moveTo(cx - s, cy - s * 0.72);
+      ctx.lineTo(cx - s * 0.28, cy - s * 0.22);
+      ctx.lineTo(cx + s * 0.28, cy - s * 0.22);
+      ctx.lineTo(cx + s, cy - s * 0.72);
+      ctx.lineTo(cx + s * 0.76, cy + s * 0.35);
+      ctx.lineTo(cx, cy + s * 1.05);
+      ctx.lineTo(cx - s * 0.76, cy + s * 0.35);
+      ctx.closePath();
+      ctx.fill();
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function syncInstallTriggerVisibility() {
+      const btn = document.getElementById('hud-install-btn');
+      if (!btn) return;
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        pwaInstallStatus = 'STANDALONE';
+        btn.classList.add('hidden');
+        btn.classList.remove('flex');
+      } else if (deferredInstallPrompt) {
+        pwaInstallStatus = 'PROMPT_READY';
+        btn.classList.remove('hidden');
+        btn.classList.add('flex');
+      } else {
+        pwaInstallStatus = 'MANUAL';
+        btn.classList.remove('hidden');
+        btn.classList.add('flex');
+      }
+    }
+
+    (function setupPWA() {
+      try {
+        const icon192Png = renderFoxEmblemToCanvas(192);
+        const icon512Png = renderFoxEmblemToCanvas(512);
+        const svgIcon = `
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <rect width="512" height="512" rx="96" fill="#0b242b"/>
+            <rect x="28" y="28" width="456" height="456" rx="72" fill="none" stroke="#45b3cc" stroke-width="12"/>
+            <polygon points="256,118 394,256 256,394 118,256" fill="none" stroke="#67c7dc" stroke-width="10"/>
+            <path d="M172 184L224 220H288L340 184L318 294L256 362L194 294L172 184Z" fill="#67c7dc"/>
+          </svg>
+        `.trim();
+        const fallbackSvgUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+        const primaryIcon = icon512Png || icon192Png || fallbackSvgUrl;
+
+        const iconLink = document.getElementById('pwa-icon');
+        if (iconLink) iconLink.href = primaryIcon;
+
+        const iconsList = [];
+        if (icon192Png) {
+          iconsList.push({ src: icon192Png, sizes: '192x192', type: 'image/png', purpose: 'any maskable' });
+        }
+        if (icon512Png) {
+          iconsList.push({ src: icon512Png, sizes: '512x512', type: 'image/png', purpose: 'any maskable' });
+        }
+        iconsList.push({ src: fallbackSvgUrl, sizes: 'any', type: 'image/svg+xml', purpose: 'any' });
+
+        const manifestObj = {
+          name: 'FOX-OPS',
+          short_name: 'FOX-OPS',
+          description: 'FOX-OPS // iDROID VER 3.02 Tactical Field, Wardrobe & Mission Terminal',
+          start_url: '.',
+          scope: '.',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#0b242b',
+          theme_color: '#0b242b',
+          icons: iconsList
+        };
+
+        const manifestLink = document.getElementById('pwa-manifest');
+        if (manifestLink) {
+          manifestLink.setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj)));
+        }
+
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
           const swCode = `
-            const CACHE_NAME = 'fox-ops-v302-cache';
-            self.addEventListener('install', (event) => {
-              self.skipWaiting();
+            const CACHE_NAME = 'fox-ops-idroid-v1';
+            self.addEventListener('install', event => {
+              event.waitUntil(
+                caches.open(CACHE_NAME).then(cache => cache.addAll(['./']).catch(() => {})).then(() => self.skipWaiting())
+              );
             });
-            self.addEventListener('activate', (event) => {
-              event.waitUntil(self.clients.claim());
+            self.addEventListener('activate', event => {
+              event.waitUntil(
+                caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())
+              );
             });
-            self.addEventListener('fetch', (event) => {
+            self.addEventListener('fetch', event => {
+              if (event.request.method !== 'GET') return;
               event.respondWith(
-                fetch(event.request).catch(() => caches.match(event.request))
+                caches.match(event.request).then(cached => cached || fetch(event.request).catch(() => cached))
               );
             });
           `;
           const swBlob = new Blob([swCode], { type: 'application/javascript' });
           const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).catch(() => {});
-        } catch (e) {
-          // Ignore if Service Worker registration is restricted by iframe origin
+          navigator.serviceWorker.register(swUrl, { scope: './' })
+            .then(() => {
+              if (pwaInstallStatus !== 'STANDALONE' && pwaInstallStatus !== 'PROMPT_READY') {
+                pwaInstallStatus = 'SW_ACTIVE';
+              }
+            })
+            .catch(() => {
+              // Sandbox / non-root origin fallback
+            });
+        }
+      } catch (e) {
+        // Safe fallback when running inside restricted preview sandbox
+      }
+    })();
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      syncInstallTriggerVisibility();
+      if (document.getElementById('codec-modal') && !document.getElementById('codec-modal').classList.contains('hidden') && state.codecTab === 'sys') {
+        renderCodecModal();
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      pwaInstallStatus = 'INSTALLED';
+      syncInstallTriggerVisibility();
+      if (document.getElementById('codec-modal') && !document.getElementById('codec-modal').classList.contains('hidden') && state.codecTab === 'sys') {
+        renderCodecModal();
+      }
+    });
+
+    async function triggerChromeInstall() {
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            pwaInstallStatus = 'INSTALLED';
+          }
+        } catch (err) {
+          // Ignore prompt interruption
+        }
+        deferredInstallPrompt = null;
+        syncInstallTriggerVisibility();
+        renderCodecModal();
+        return;
+      }
+      state.codecTab = 'sys';
+      openCodecModal();
+    }
+
+    function handleInstallAction() {
+      if (deferredInstallPrompt) {
+        triggerChromeInstall();
+      } else {
+        state.codecTab = 'sys';
+        openCodecModal();
+      }
+    }
+
+    /* -------------------------------------------------------------------------
+       4. INTERACTIVE ACTIONS
+    -------------------------------------------------------------------------- */
+    function navigateTo(view) {
+      state.view = view;
+      saveState();
+      renderApp();
+    }
+
+    function selectDay(idx) {
+      state.selectedDayIdx = idx;
+      const day = getCurrentDay();
+      const slot = day.slots[state.selectedHourIdx] || day.slots[1];
+      state.rainTier = slot.rain;
+      state.rigCommitted = false;
+      ensureRigWithinToleranceIfUncommitted();
+      saveState();
+      renderApp();
+    }
+
+    function selectHour(idx) {
+      state.selectedHourIdx = idx;
+      const slot = getCurrentSlot();
+      state.rainTier = slot.rain;
+      state.rigCommitted = false;
+      ensureRigWithinToleranceIfUncommitted();
+      saveState();
+      renderApp();
+    }
+
+    function cycleRainTier() {
+      const order = ['dry', 'drizzle', 'storm'];
+      state.rainTier = order[(order.indexOf(state.rainTier) + 1) % order.length];
+      state.rigCommitted = false;
+      ensureRigWithinToleranceIfUncommitted();
+      saveState();
+      renderApp();
+    }
+
+    function cycleActivityTier() {
+      const order = ['static', 'brisk', 'high'];
+      state.activityTier = order[(order.indexOf(state.activityTier) + 1) % order.length];
+      state.rigCommitted = false;
+      ensureRigWithinToleranceIfUncommitted();
+      saveState();
+      renderApp();
+    }
+
+    function handleAutoFit() {
+      state.rigCommitted = false;
+      autoFitWithinTolerance(false);
+      renderApp();
+    }
+
+    function handleCycleRig() {
+      state.rigCommitted = false;
+      autoFitWithinTolerance(true);
+      renderApp();
+    }
+
+    function handleCommitRig() {
+      state.rigCommitted = true;
+      saveState();
+      renderApp();
+    }
+
+    function toggleSubMid() {
+      const m = WARDROBE.mid.find(x => x.id === state.loadout.mid);
+      if (m && (m.id === 'none' || m.id === 'sweater_merino')) {
+        return;
+      }
+      state.subMidActive = !state.subMidActive;
+      state.rigCommitted = false;
+      saveState();
+      renderApp();
+    }
+
+    function togglePouchItem(id) {
+      const item = state.pouch.find(x => x.id === id);
+      if (item) {
+        item.packed = !item.packed;
+        saveState();
+        renderApp();
+      }
+    }
+
+    function toggleMission(type, id) {
+      const list = type === 'priority' ? state.priorityOps : state.activeSideOps;
+      const op = list.find(x => x.id === id);
+      if (op) {
+        op.done = !op.done;
+        saveState();
+        renderApp();
+      }
+    }
+
+    function assignPoolOp(id) {
+      const idx = state.poolSideOps.findIndex(x => x.id === id);
+      if (idx !== -1) {
+        const [picked] = state.poolSideOps.splice(idx, 1);
+        state.activeSideOps.push({ id: picked.id, title: picked.title, done: false });
+        saveState();
+        renderApp();
+      }
+    }
+
+    function advanceSortieCycle() {
+      state.cycle += 1;
+      state.priorityOps.forEach(op => { op.done = false; });
+      state.activeSideOps = state.activeSideOps.filter(op => !op.done);
+      state.rigCommitted = false;
+      saveState();
+      navigateTo('briefing');
+    }
+
+    /* -------------------------------------------------------------------------
+       5. CUSTOM IN-APP GEAR SELECTOR MODAL
+    -------------------------------------------------------------------------- */
+    function openSlotSelector(slotKey) {
+      if (slotKey === 'base') {
+        const m = WARDROBE.mid.find(x => x.id === state.loadout.mid);
+        if (m && m.noBase) {
+          return;
+        }
+      }
+      state.selectorSlot = slotKey;
+      renderSlotSelector();
+      document.getElementById('slot-selector-modal').classList.remove('hidden');
+    }
+
+    function closeSlotSelector() {
+      state.selectorSlot = null;
+      document.getElementById('slot-selector-modal').classList.add('hidden');
+    }
+
+    function equipSlotFromSelector(slotKey, itemId) {
+      const ambientTemp = getCurrentSlot().temp;
+
+      if (slotKey === 'shell') {
+        const shellObj = WARDROBE.shell.find(x => x.id === itemId);
+        const midObj = WARDROBE.mid.find(x => x.id === state.loadout.mid);
+        if (shellObj && typeof shellObj.maxTemp === 'number' && ambientTemp > shellObj.maxTemp) {
+          return;
+        }
+        if (shellObj && typeof shellObj.minTemp === 'number' && ambientTemp <= shellObj.minTemp) {
+          return;
+        }
+        if (shellObj && shellObj.antiHoodie && midObj && midObj.isHooded) {
+          state.loadout.mid = 'sweat_cream';
         }
       }
 
-      // 4. Capture Chrome's beforeinstallprompt event
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        if (!document.getElementById('codec-modal')?.classList.contains('hidden')) {
-          renderCodecBody();
+      if (slotKey === 'mid') {
+        const midObj = WARDROBE.mid.find(x => x.id === itemId);
+        const shellObj = WARDROBE.shell.find(x => x.id === state.loadout.shell);
+        if (shellObj && shellObj.antiHoodie && midObj && midObj.isHooded) {
+          return;
         }
-      });
+        if (midObj && midObj.noBase) {
+          state.loadout.base = 'none';
+        } else if (midObj && midObj.id === 'none') {
+          state.subMidActive = false;
+        } else if (midObj && midObj.id === 'sweater_merino') {
+          state.subMidActive = false;
+        }
+      }
 
-      window.addEventListener('appinstalled', () => {
-        deferredInstallPrompt = null;
-        if (!document.getElementById('codec-modal')?.classList.contains('hidden')) {
-          renderCodecBody();
-        }
-      });
+      state.loadout[slotKey] = itemId;
+      state.rigCommitted = false;
+      saveState();
+      closeSlotSelector();
+      renderApp();
     }
 
-    async function triggerPwaInstall() {
-      const hintEl = document.getElementById('pwa-install-hint');
+    function renderSlotSelector() {
+      const slotKey = state.selectorSlot;
+      if (!slotKey) return;
+
+      const labels = {
+        shell: 'OUTER SHELL // WIND & RAIN',
+        mid: 'MID LAYER // INSULATION',
+        base: 'BASE LAYER // MOISTURE & CORE',
+        lower: 'LOWER // FIELD TROUSERS',
+        footwear: 'FOOTWEAR // TERRAIN'
+      };
+
+      const metrics = getThermalMetrics();
+      const { s, m, b, l, f } = metrics.items;
+      const items = WARDROBE[slotKey] || [];
+      const currentId = state.loadout[slotKey];
+
+      document.getElementById('selector-slot-title').textContent = labels[slotKey] || slotKey.toUpperCase();
+      document.getElementById('selector-target-badge').textContent = `TGT ${metrics.targetClo.toFixed(2)} CLO`;
+      document.getElementById('selector-thermal-bar').innerHTML = `
+        <span>CURRENT RIG: <strong class="text-[#e0f7fa]">${metrics.rigClo.toFixed(2)} CLO</strong></span>
+        <span class="text-cyan-300">TOL ±${state.cloTolerance.toFixed(2)}</span>
+      `;
+
+      const listEl = document.getElementById('selector-options-list');
+      listEl.innerHTML = items.map(item => {
+        const isSelected = item.id === currentId;
+
+        const simS = slotKey === 'shell' ? item : s;
+        const simM = slotKey === 'mid' ? item : m;
+        const simB = slotKey === 'base' ? item : b;
+        const simL = slotKey === 'lower' ? item : l;
+        const simF = slotKey === 'footwear' ? item : f;
+        const projClo = calculateCandidateRigClo(simS, simM, simB, simL, simF, state.subMidActive);
+        const projDelta = Number((projClo - metrics.targetClo).toFixed(2));
+        const inTol = Math.abs(projDelta) <= state.cloTolerance;
+
+        let blockedReason = '';
+        if (slotKey === 'shell') {
+          if (typeof item.maxTemp === 'number' && metrics.ambientTemp > item.maxTemp) {
+            blockedReason = `TEMP > ${item.maxTemp}°C`;
+          } else if (typeof item.minTemp === 'number' && metrics.ambientTemp <= item.minTemp) {
+            blockedReason = `TEMP ≤ ${item.minTemp}°C`;
+          } else if (state.rainTier !== 'dry' && !item.rain.includes(state.rainTier)) {
+            blockedReason = `UNRATED ${state.rainTier.toUpperCase()}`;
+          }
+        }
+        if (slotKey === 'mid' && s.antiHoodie && item.isHooded) {
+          blockedReason = 'CANVAS LOCK';
+        }
+
+        let tagHtml = '';
+        if (slotKey === 'shell') {
+          const wBadge = `<span class="px-1.5 py-0.5 text-[10px] font-mono-tech border border-cyan-400/35 text-cyan-300">WIND:${item.wind}</span>`;
+          if (item.rain.includes('storm')) {
+            tagHtml = `${wBadge} <span class="px-1.5 py-0.5 text-[10px] font-mono-tech border border-cyan-400/50 text-[#e0f7fa]">10K STORM</span>`;
+          } else if (item.rain.includes('drizzle')) {
+            tagHtml = `${wBadge} <span class="px-1.5 py-0.5 text-[10px] font-mono-tech border border-cyan-400/40 text-cyan-200">DRIZZLE</span>`;
+          } else {
+            tagHtml = wBadge;
+          }
+        } else if (slotKey === 'mid') {
+          if (item.noBase) {
+            tagHtml = `<span class="px-1.5 py-0.5 text-[10px] font-mono-tech border border-cyan-400/45 text-cyan-200">NO_BASE</span>`;
+          } else if (item.isHooded) {
+            tagHtml = `<span class="px-1.5 py-0.5 text-[10px] font-mono-tech border border-cyan-400/30 text-sky-300">HOODED</span>`;
+          }
+        } else if (slotKey === 'lower' && item.tag) {
+          tagHtml = `<span class="px-1.5 py-0.5 text-[10px] font-mono-tech border border-cyan-400/30 text-sky-300">${item.tag}</span>`;
+        }
+
+        const deltaSign = projDelta >= 0 ? `+${projDelta.toFixed(2)}` : projDelta.toFixed(2);
+        const projBadgeClass = inTol
+          ? 'text-cyan-300 font-bold'
+          : 'text-sky-300/75';
+
+        const rowClass = isSelected
+          ? 'idroid-active-row'
+          : blockedReason
+            ? 'bg-[#07181d]/70 border border-cyan-400/20 text-sky-300/50 opacity-75'
+            : 'bg-[#07181d] border border-cyan-400/35 text-[#e0f7fa] hover:border-cyan-400';
+
+        return `
+          <button
+            type="button"
+            onclick="equipSlotFromSelector('${slotKey}', '${item.id}')"
+            class="w-full text-left px-3 py-2 flex flex-col gap-1 transition-all cursor-pointer ${rowClass}"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-mono-tech text-xs font-bold ${isSelected ? 'text-cyan-200' : 'text-cyan-400'}">
+                  ${isSelected ? '▶' : '▫'}
+                </span>
+                <span class="font-condensed text-sm font-bold truncate">${item.name}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${tagHtml}
+                <span class="font-mono-tech text-xs font-bold ${isSelected ? 'text-[#e0f7fa]' : 'text-cyan-300'}">
+                  ${item.clo.toFixed(2)} CLO
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-mono-tech pl-4 gap-2">
+              <span class="truncate text-sky-300/80">
+                ${blockedReason ? `LOCKED: ${blockedReason}` : (item.note || '')}
+              </span>
+              <span class="shrink-0 ${projBadgeClass}">
+                RIG ${projClo.toFixed(2)} (${deltaSign})
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /* -------------------------------------------------------------------------
+       6. ((·)) CODEC MODAL & IN-APP WARDROBE EDITOR
+    -------------------------------------------------------------------------- */
+    function openCodecModal() {
+      renderCodecModal();
+      document.getElementById('codec-modal').classList.remove('hidden');
+    }
+
+    function closeCodecModal() {
+      document.getElementById('codec-modal').classList.add('hidden');
+    }
+
+    function setCodecTab(tab) {
+      state.codecTab = tab;
+      renderCodecModal();
+    }
+
+    function setCodecGearSlot(slot) {
+      state.codecGearSlot = slot;
+      renderCodecModal();
+    }
+
+    function updateGearItemField(slot, id, field, value) {
+      const item = (WARDROBE[slot] || []).find(x => x.id === id);
+      if (!item) return;
+      if (field === 'clo') {
+        const parsed = parseFloat(value);
+        if (!isNaN(parsed) && parsed >= 0) {
+          item.clo = Number(parsed.toFixed(2));
+        }
+      } else if (field === 'name') {
+        const trimmed = value.trim();
+        if (trimmed) item.name = trimmed;
+      } else if (field === 'note') {
+        item.note = value.trim();
+      }
+      saveState();
+      renderApp();
+    }
+
+    function addCodecGearItem() {
+      const slot = state.codecGearSlot || 'shell';
+      const nameEl = document.getElementById('new-gear-name');
+      const cloEl = document.getElementById('new-gear-clo');
+      const noteEl = document.getElementById('new-gear-note');
+      if (!nameEl || !cloEl) return;
+      const name = nameEl.value.trim();
+      const clo = parseFloat(cloEl.value);
+      if (!name || isNaN(clo) || clo < 0) return;
+
+      const newItem = {
+        id: 'custom_' + Date.now(),
+        name,
+        clo: Number(clo.toFixed(2)),
+        note: noteEl ? noteEl.value.trim() : ''
+      };
+      if (slot === 'shell') {
+        newItem.wind = 'MOD';
+        newItem.rain = ['dry'];
+      } else if (slot === 'mid') {
+        newItem.isHooded = false;
+        newItem.noBase = false;
+      } else if (slot === 'lower') {
+        newItem.tag = 'FIELD';
+      }
+
+      WARDROBE[slot].push(newItem);
+      saveState();
+      renderCodecModal();
+      renderApp();
+    }
+
+    function removeCodecGearItem(slot, id) {
+      if (id === 'none') return;
+      WARDROBE[slot] = WARDROBE[slot].filter(x => x.id !== id);
+      if (state.loadout[slot] === id) {
+        state.loadout[slot] = WARDROBE[slot][0] ? WARDROBE[slot][0].id : 'none';
+      }
+      saveState();
+      renderCodecModal();
+      renderApp();
+    }
+
+    function updateThermalSetting(field, delta) {
+      if (field === 'personalBias') {
+        state.personalBias = Number((state.personalBias + delta).toFixed(1));
+      } else if (field === 'cloTolerance') {
+        state.cloTolerance = Number(Math.max(0.05, Math.min(0.45, state.cloTolerance + delta)).toFixed(2));
+      }
+      state.rigCommitted = false;
+      ensureRigWithinToleranceIfUncommitted();
+      saveState();
+      renderCodecModal();
+      renderApp();
+    }
+
+    function addCodecSideOp() {
+      const input = document.getElementById('new-side-op-input');
+      if (!input) return;
+      const title = input.value.trim();
+      if (!title) return;
+      const nextNum = String(state.activeSideOps.length + 11).padStart(3, '0');
+      state.activeSideOps.push({ id: nextNum, title, done: false });
+      saveState();
+      renderCodecModal();
+      renderApp();
+    }
+
+    function removeCodecOp(type, id) {
+      if (type === 'priority') {
+        state.priorityOps = state.priorityOps.filter(x => x.id !== id);
+      } else {
+        state.activeSideOps = state.activeSideOps.filter(x => x.id !== id);
+      }
+      saveState();
+      renderCodecModal();
+      renderApp();
+    }
+
+    function addCodecPouchItem() {
+      const input = document.getElementById('new-pouch-input');
+      if (!input) return;
+      const label = input.value.trim().toUpperCase();
+      if (!label) return;
+      state.pouch.push({ id: 'pk_' + Date.now(), label, packed: true });
+      saveState();
+      renderCodecModal();
+      renderApp();
+    }
+
+    function resetAllData() {
+      localStorage.removeItem('fox_ops_state_v4');
+      location.reload();
+    }
+
+    async function triggerChromeInstall() {
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         await deferredInstallPrompt.userChoice;
         deferredInstallPrompt = null;
-        renderCodecBody();
-        return;
-      }
-      if (hintEl) {
-        hintEl.classList.remove('hidden');
-        hintEl.textContent = isStandalonePwa()
-          ? 'FOX-OPS IS ALREADY RUNNING IN STANDALONE APP MODE.'
-          : 'IN CHROME: TAP THE ⋮ MENU (TOP-RIGHT) → "ADD TO HOME SCREEN" OR "INSTALL APP".';
+        renderCodecModal();
       }
     }
 
-    /* =========================================================================
-       VIEW RENDERERS (/BRIEFING, /MISSIONS, /SORTIE-PREP, /DEPLOY)
-       ========================================================================= */
-    function renderMissionRow(m, options = {}) {
-      const { showAssignedTimer = false, allowCadenceCycle = false, highlighted = false } = options;
-      const now = Date.now();
-      const isDone = m.completedAt !== null;
-      const isExpired = !isDone && m.expiredAt !== null;
-      const isPriority = m.type === 'priority';
-      const showDot = !m.everCompleted && Boolean(m.isNew) && !isDone;
-      const cadenceLabel = m.cadence || (isPriority ? '4W' : '1D');
+    function renderCodecModal() {
+      ['ops', 'gear', 'thermal', 'sys'].forEach(t => {
+        const btn = document.getElementById(`codec-tab-${t}`);
+        if (!btn) return;
+        if (state.codecTab === t) {
+          btn.className = 'py-2 font-bold text-[#e0f7fa] border-b-2 border-cyan-400 bg-cyan-400/15 cursor-pointer';
+        } else {
+          btn.className = 'py-2 text-sky-300/75 cursor-pointer';
+        }
+      });
 
-      let rightMeta = '';
-      if (isDone) {
-        const leftMs = Math.max(0, DAY_MS - (now - m.completedAt));
-        rightMeta = `<span class="font-mono-tech text-[10px] text-slate-300 shrink-0">DEACT · ${formatRemainingCompact(leftMs)}</span>`;
-      } else if (isExpired) {
-        rightMeta = `<span class="font-mono-tech text-[10px] text-rose-200 font-semibold shrink-0">EXPIRED · 00:00</span>`;
-      } else if (showAssignedTimer && m.dueAt !== null) {
-        const leftMs = Math.max(0, m.dueAt - now);
-        rightMeta = `<span class="font-mono-tech text-[10px] text-cyan-200 font-semibold shrink-0">${formatRemainingCompact(leftMs)}</span>`;
-      } else if (isPriority) {
-        rightMeta = allowCadenceCycle
-          ? `<button type="button" onclick="cyclePriorityCadence('${m.id}')" class="font-mono-tech text-[10px] text-amber-200 border border-amber-400/55 bg-amber-500/15 px-1.5 py-0.5 cursor-pointer shrink-0">${cadenceLabel}</button>`
-          : `<span class="font-mono-tech text-[10px] text-amber-300 font-semibold shrink-0">${cadenceLabel}</span>`;
+      const body = document.getElementById('codec-body');
+      if (!body) return;
+
+      if (state.codecTab === 'ops') {
+        body.innerHTML = `
+          <div class="space-y-2">
+            <div class="font-mono-tech text-xs text-sky-300">ADD NEW SIDE OP</div>
+            <div class="flex gap-1.5">
+              <input id="new-side-op-input" type="text" placeholder="Enter field objective..." class="flex-1 bg-[#07181d] border border-cyan-400/40 px-2.5 py-2 text-sm text-[#e0f7fa] focus:outline-none focus:border-cyan-400" />
+              <button type="button" onclick="addCodecSideOp()" class="idroid-header-bar px-3 py-2 font-mono-tech text-xs font-bold cursor-pointer">+ ADD</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="font-mono-tech text-xs text-amber-400">PRIORITY CADENCE OPS</div>
+            ${state.priorityOps.map(op => `
+              <div class="flex items-center justify-between bg-[#07181d] border border-cyan-400/35 px-2.5 py-1.5 text-xs">
+                <span class="truncate pr-2 text-amber-300">${op.id} - ${op.title} (${op.cadence})</span>
+                <button type="button" onclick="removeCodecOp('priority', '${op.id}')" class="font-mono-tech text-cyan-300 hover:text-[#e0f7fa] font-bold px-1.5 cursor-pointer">DEL</button>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="font-mono-tech text-xs text-sky-300">ACTIVE SIDE OPS</div>
+            ${state.activeSideOps.map(op => `
+              <div class="flex items-center justify-between bg-[#07181d] border border-cyan-400/35 px-2.5 py-1.5 text-xs">
+                <span class="truncate pr-2 text-[#e0f7fa]">${op.id} - ${op.title}</span>
+                <button type="button" onclick="removeCodecOp('side', '${op.id}')" class="font-mono-tech text-cyan-300 hover:text-[#e0f7fa] font-bold px-1.5 cursor-pointer">DEL</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (state.codecTab === 'gear') {
+        const activeSlot = state.codecGearSlot || 'shell';
+        const items = WARDROBE[activeSlot] || [];
+        body.innerHTML = `
+          <div class="grid grid-cols-5 gap-1 font-mono-tech text-[10px]">
+            ${['shell', 'mid', 'base', 'lower', 'footwear'].map(s => `
+              <button
+                type="button"
+                onclick="setCodecGearSlot('${s}')"
+                class="py-1.5 border uppercase cursor-pointer ${
+                  activeSlot === s ? 'idroid-active-row font-bold' : 'bg-[#07181d] border-cyan-400/35 text-sky-300'
+                }"
+              >
+                ${s}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="bg-[#07181d] border border-cyan-400/35 p-2.5 space-y-2">
+            <div class="font-mono-tech text-xs text-cyan-300">ADD NEW ${activeSlot.toUpperCase()} ITEM</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <input id="new-gear-name" type="text" placeholder="Item name..." class="col-span-2 bg-[#0b2229] border border-cyan-400/40 px-2 py-1.5 text-xs text-[#e0f7fa] focus:outline-none focus:border-cyan-400" />
+              <input id="new-gear-clo" type="number" step="0.01" min="0" placeholder="Clo (0.35)" class="bg-[#0b2229] border border-cyan-400/40 px-2 py-1.5 font-mono-tech text-xs text-[#e0f7fa] focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div class="flex gap-1.5">
+              <input id="new-gear-note" type="text" placeholder="Care / rule note (optional)..." class="flex-1 bg-[#0b2229] border border-cyan-400/40 px-2 py-1.5 text-xs text-[#e0f7fa] focus:outline-none focus:border-cyan-400" />
+              <button type="button" onclick="addCodecGearItem()" class="idroid-header-bar px-3 py-1.5 font-mono-tech text-xs font-bold cursor-pointer">+ ADD</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="font-mono-tech text-xs text-sky-300">EDIT ${activeSlot.toUpperCase()} ROSTER (AUTO-SAVES)</div>
+            ${items.map(item => `
+              <div class="bg-[#07181d] border border-cyan-400/35 p-2 space-y-1.5">
+                <div class="flex items-center gap-1.5">
+                  <input
+                    type="text"
+                    value="${item.name.replace(/"/g, '&quot;')}"
+                    onchange="updateGearItemField('${activeSlot}', '${item.id}', 'name', this.value)"
+                    class="flex-1 bg-[#0b2229] border border-cyan-400/30 px-2 py-1 text-xs font-bold text-[#e0f7fa] focus:outline-none focus:border-cyan-400"
+                  />
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    value="${item.clo.toFixed(2)}"
+                    onchange="updateGearItemField('${activeSlot}', '${item.id}', 'clo', this.value)"
+                    class="w-16 bg-[#0b2229] border border-cyan-400/30 px-1.5 py-1 font-mono-tech text-xs text-cyan-300 text-right focus:outline-none focus:border-cyan-400"
+                  />
+                  ${item.id !== 'none' ? `
+                    <button type="button" onclick="removeCodecGearItem('${activeSlot}', '${item.id}')" class="font-mono-tech text-xs text-cyan-300 hover:text-[#e0f7fa] font-bold px-1.5 cursor-pointer">DEL</button>
+                  ` : ''}
+                </div>
+                <input
+                  type="text"
+                  value="${(item.note || '').replace(/"/g, '&quot;')}"
+                  placeholder="Care / rule note..."
+                  onchange="updateGearItemField('${activeSlot}', '${item.id}', 'note', this.value)"
+                  class="w-full bg-[#0b2229] border border-cyan-400/20 px-2 py-1 text-[11px] text-sky-300 focus:outline-none focus:border-cyan-400"
+                />
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (state.codecTab === 'thermal') {
+        body.innerHTML = `
+          <div class="bg-[#07181d] border border-cyan-400/35 p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-tech text-xs text-sky-300">PERSONAL THERMAL BIAS</span>
+              <span class="font-mono-tech text-sm font-bold text-cyan-300">${state.personalBias >= 0 ? '+' : ''}${state.personalBias.toFixed(1)}°C</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="updateThermalSetting('personalBias', -0.5)" class="idroid-btn py-2 font-mono-tech text-xs font-bold cursor-pointer">- 0.5°C (RUN COLD)</button>
+              <button type="button" onclick="updateThermalSetting('personalBias', 0.5)" class="idroid-btn py-2 font-mono-tech text-xs font-bold cursor-pointer">+ 0.5°C (RUN WARM)</button>
+            </div>
+          </div>
+
+          <div class="bg-[#07181d] border border-cyan-400/35 p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-tech text-xs text-sky-300">CLO TOLERANCE WINDOW</span>
+              <span class="font-mono-tech text-sm font-bold text-cyan-300">±${state.cloTolerance.toFixed(2)} CLO</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="updateThermalSetting('cloTolerance', -0.05)" class="idroid-btn py-2 font-mono-tech text-xs font-bold cursor-pointer">- 0.05 TIGHTER</button>
+              <button type="button" onclick="updateThermalSetting('cloTolerance', 0.05)" class="idroid-btn py-2 font-mono-tech text-xs font-bold cursor-pointer">+ 0.05 WIDER</button>
+            </div>
+          </div>
+
+          <div class="bg-[#07181d] border border-cyan-400/30 p-2.5 font-mono-tech text-[11px] text-sky-300 space-y-1">
+            <div class="text-cyan-300 font-bold">ASTM / ISO 9920 &amp; MASTER WARDROBE RULES:</div>
+            <div>• ENSEMBLE CLO: 0.835 × Σ(ITEM CLO) + 0.161</div>
+            <div>• PUFFER (GREEN): Gated ≤ 5°C | WIMBLEDON: &gt; 12°C</div>
+            <div>• CANVAS COAT: Anti-Hoodie Lock enforced</div>
+            <div>• SWEATER (RAGLAN): Solo Lock (No Base Layer)</div>
+          </div>
+        `;
+      } else {
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        const canPrompt = Boolean(deferredInstallPrompt);
+        body.innerHTML = `
+          <div class="space-y-2">
+            <div class="font-mono-tech text-xs text-sky-300">ADD KADET 9L POUCH ITEM</div>
+            <div class="flex gap-1.5">
+              <input id="new-pouch-input" type="text" placeholder="Item label (e.g. TORCH)..." class="flex-1 bg-[#07181d] border border-cyan-400/40 px-2.5 py-2 text-sm text-[#e0f7fa] focus:outline-none focus:border-cyan-400" />
+              <button type="button" onclick="addCodecPouchItem()" class="idroid-header-bar px-3 py-2 font-mono-tech text-xs font-bold cursor-pointer">+ ADD</button>
+            </div>
+          </div>
+
+          <div class="bg-[#07181d] border border-cyan-400/35 p-3 space-y-2">
+            <div class="flex items-center justify-between font-mono-tech text-xs">
+              <span class="text-cyan-300 font-bold">CHROME / ANDROID PWA INSTALL</span>
+              <span class="text-sky-300">${isStandalone ? 'STANDALONE' : (canPrompt ? 'PROMPT READY' : pwaInstallStatus)}</span>
+            </div>
+            <p class="text-xs text-sky-300 leading-relaxed">
+              ${isStandalone
+                ? 'FOX-OPS is running in standalone app mode with theme #0b242b and cached offline assets.'
+                : canPrompt
+                  ? 'Native Chrome installation prompt is staged. Tap below to add FOX-OPS to your home screen.'
+                  : 'Open the Chrome menu (⋮) and select "Install app" or "Add to Home screen" (or Share → Add to Home Screen on iOS) if the automatic prompt is not shown in an embedded frame.'}
+            </p>
+            <button type="button" onclick="triggerChromeInstall()" class="idroid-header-bar w-full py-2 font-condensed text-sm font-bold tracking-wider cursor-pointer">
+              ${isStandalone ? 'Installed (Standalone Mode)' : (canPrompt ? 'Install FOX-OPS App' : 'Refresh Install Status')}
+            </button>
+          </div>
+
+          <div class="pt-2">
+            <button type="button" onclick="resetAllData()" class="idroid-btn w-full py-2 font-mono-tech text-xs font-bold cursor-pointer">
+              Factory Reset Local Telemetry
+            </button>
+          </div>
+        `;
       }
-
-      const titleClass = isDone
-        ? 'fox-op-done text-[15px]'
-        : isExpired
-          ? 'text-rose-100 font-medium text-[15px]'
-          : isPriority
-            ? 'fox-priority-gold text-[15px] font-semibold'
-            : highlighted
-              ? 'text-white font-semibold text-[15px]'
-              : 'text-[#f4fbfd] font-medium text-[15px]';
-
-      const dotMarkup = showDot
-        ? `<span class="${isPriority ? 'fox-new-priority-dot' : 'fox-new-sideop-dot'}" title="New Uncompleted Mission"></span>`
-        : '';
-
-      return `
-        <div class="idroid-list-row ${highlighted ? 'idroid-selected-row' : ''} ${isExpired ? 'fox-op-failed' : ''} py-2.5 px-2.5 flex items-center justify-between gap-2">
-          <label class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
-            <span class="fox-dot-slot w-3 min-w-[12px]">
-              ${dotMarkup}
-            </span>
-            <input
-              type="checkbox"
-              class="fox-checkbox ${isPriority ? 'fox-checkbox-gold' : ''}"
-              ${isDone ? 'checked' : ''}
-              onchange="toggleMissionComplete('${m.id}')"
-            />
-            <span class="${titleClass} truncate">${m.title}</span>
-          </label>
-          ${rightMeta}
-        </div>
-      `;
     }
 
+    /* -------------------------------------------------------------------------
+       7. VIEW RENDERERS (100dvh SINGLE-SCREEN FIT)
+    -------------------------------------------------------------------------- */
     function renderBriefingView() {
-      const telemetry = calculateThermalTelemetry();
-      const openMissions = state.missions.filter(m => m.completedAt === null && m.expiredAt === null);
-      const priorityOps = state.missions.filter(m => m.type === 'priority');
-      const sideOps = state.missions.filter(m => m.type !== 'priority');
-      const orderedMissions = [...priorityOps, ...sideOps].slice(0, 5);
-      const firstOpenId = openMissions.length ? openMissions[0].id : null;
+      const metrics = getThermalMetrics();
+      const day = getCurrentDay();
+      const slot = getCurrentSlot();
 
-      const packedCount = state.pouchItems.filter(p => p.packed).length;
-      const totalPouch = state.pouchItems.length;
+      const allMissions = [
+        ...state.priorityOps.map(op => ({ ...op, type: 'priority' })),
+        ...state.activeSideOps.map(op => ({ ...op, type: 'side' }))
+      ];
+      const openCount = allMissions.filter(m => !m.done).length;
+      const previewMissions = allMissions.slice(0, 8);
+
+      const packedCount = state.pouch.filter(p => p.packed).length;
+      const gateReady = state.rigCommitted && packedCount === state.pouch.length;
 
       return `
-        <!-- SECTION 01: MISSIONS (CYAN BUTTON AS HEADER) -->
-        <section class="idroid-panel p-2.5 space-y-1.5 shrink-0">
-          <div class="flex items-center justify-between gap-2">
+        <!-- CARD 1: MISSIONS PREVIEW (MGSV iDROID STYLE) -->
+        <section class="tactical-panel p-2.5 flex flex-col justify-between gap-1.5 flex-1 min-h-0">
+          <div class="flex items-center justify-between gap-2 shrink-0">
             <button
               type="button"
               onclick="navigateTo('missions')"
-              class="idroid-btn-cyan-active px-3 py-1.5 font-mono-tech text-xs font-semibold tracking-widest uppercase cursor-pointer"
+              class="idroid-header-bar px-3 py-1.5 font-condensed text-sm font-bold tracking-wide flex items-center justify-between gap-3 cursor-pointer flex-1 max-w-[205px]"
             >
-              MISSIONS &nbsp;▸
+              <span>Mission List</span>
+              <span class="text-cyan-300 text-xs">▶</span>
             </button>
-            <span class="font-mono-tech text-xs text-amber-300/90">${openMissions.length} OPEN OPS</span>
+            <span class="font-mono-tech text-xs font-bold text-cyan-300">${openCount} OPEN OPS</span>
           </div>
 
-          <div>
-            ${orderedMissions.map((m, idx) => renderMissionRow(m, {
-              showAssignedTimer: false,
-              allowCadenceCycle: false,
-              highlighted: m.id === firstOpenId || (firstOpenId === null && idx === 0)
-            })).join('')}
+          <div class="divide-y divide-cyan-400/20 border-t border-b border-cyan-400/25 overflow-hidden my-auto">
+            ${previewMissions.map(m => {
+              const isPriority = m.type === 'priority';
+              return `
+                <button
+                  type="button"
+                  onclick="toggleMission('${m.type}', '${m.id}')"
+                  class="w-full py-1 px-1 flex items-center justify-between gap-2 text-left active:bg-cyan-400/15 transition-colors cursor-pointer"
+                >
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2 h-2 rounded-full shrink-0 ${
+                      isPriority
+                        ? 'bg-amber-400 shadow-[0_0_6px_#f59e0b]'
+                        : 'bg-cyan-400 shadow-[0_0_6px_#22d3ee]'
+                    }"></span>
+                    <span class="w-4 h-4 border flex items-center justify-center shrink-0 text-[11px] font-bold ${
+                      isPriority
+                        ? (m.done ? 'border-amber-400 bg-amber-400/25 text-amber-300' : 'border-amber-400/85 bg-[#07181d]')
+                        : (m.done ? 'border-cyan-300 bg-cyan-400/25 text-[#e0f7fa]' : 'border-cyan-300/75 bg-[#07181d]')
+                    }">
+                      ${m.done ? '✓' : ''}
+                    </span>
+                    <span class="text-[14.5px] leading-tight font-semibold truncate ${
+                      m.done
+                        ? 'line-through opacity-50 text-sky-300'
+                        : isPriority
+                          ? 'text-amber-300'
+                          : 'text-[#e0f7fa]'
+                    }">
+                      ${m.id} - ${m.title}
+                    </span>
+                  </div>
+                  <span class="font-mono-tech text-[11px] shrink-0 ${isPriority ? 'text-amber-400 font-bold' : 'text-sky-300/75'}">
+                    ${m.cadence || 'OP'}
+                  </span>
+                </button>
+              `;
+            }).join('')}
           </div>
         </section>
 
-        <!-- SECTION 02: SORTIE PREP & KADET 9L POUCH -->
-        <section class="idroid-panel p-2.5 space-y-2 flex-1 min-h-0 flex flex-col justify-around">
-          <div class="flex items-center justify-between gap-1.5">
+        <!-- CARD 2: SORTIE PREP, 5-DAY FORECAST & KADET 9L POUCH -->
+        <section class="tactical-panel p-2.5 flex flex-col justify-between gap-2 shrink-0">
+          <div class="flex items-center justify-between gap-2">
             <button
               type="button"
               onclick="navigateTo('sortie-prep')"
-              class="idroid-btn-cyan-active px-3 py-1.5 font-mono-tech text-xs font-semibold tracking-widest uppercase cursor-pointer"
+              class="idroid-header-bar px-3 py-1.5 font-condensed text-sm font-bold tracking-wide flex items-center justify-between gap-3 cursor-pointer flex-1 max-w-[185px]"
             >
-              SORTIE PREP &nbsp;▸
+              <span>Sortie Prep</span>
+              <span class="text-cyan-300 text-xs">▶</span>
             </button>
-            <span class="font-mono-tech text-[11px] text-amber-200/95 border border-amber-400/35 bg-amber-950/35 px-2 py-1 truncate">
-              ${telemetry.hour.sky} ${telemetry.hour.tempC}°C
-            </span>
+            <div class="px-2 py-1 border border-cyan-400/40 bg-[#07181d] font-mono-tech text-[11px] font-bold text-cyan-200 truncate">
+              ${day.day} · ${slot.cond} ${slot.temp}°C
+            </div>
           </div>
 
-          <div class="bg-[#071920]/85 border border-cyan-400/20 p-2 space-y-2">
-            <div class="flex items-baseline justify-between gap-1 font-mono-tech text-xs">
-              <span class="text-cyan-300/90 truncate">EFF <strong class="text-white">${telemetry.effectiveTempC}°C</strong> (${state.personalColdBiasC.toFixed(1)}°)</span>
-              <span class="text-amber-300 font-semibold shrink-0">TGT ${telemetry.targetClo.toFixed(2)} CLO</span>
+          <!-- 5-Day Forecast Strip -->
+          <div class="grid grid-cols-5 gap-1">
+            ${state.fiveDayForecast.map((d, idx) => {
+              const active = idx === state.selectedDayIdx;
+              return `
+                <button
+                  type="button"
+                  onclick="selectDay(${idx})"
+                  class="py-1 px-1 border text-center transition-all cursor-pointer ${
+                    active ? 'idroid-active-row' : 'bg-[#07181d] border-cyan-400/30 text-sky-300'
+                  }"
+                >
+                  <div class="font-mono-tech text-[10px] font-bold ${active ? 'text-[#e0f7fa]' : 'text-cyan-300'}">${d.day}</div>
+                  <div class="font-condensed text-xs font-bold ${active ? 'text-[#e0f7fa]' : 'text-[#e0f7fa]'}">${d.min}°/${d.max}°</div>
+                  <div class="font-mono-tech text-[9px] uppercase ${active ? 'text-cyan-200' : 'text-sky-300/80'}">${d.rain}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Thermal Sub-box -->
+          <div class="bg-[#07181d] border border-cyan-400/35 p-2 space-y-1.5">
+            <div class="flex items-center justify-between font-mono-tech text-xs">
+              <span class="text-sky-300">EFF <strong class="text-[#e0f7fa]">${metrics.effectiveTemp.toFixed(1)}°C</strong> (${state.personalBias.toFixed(1)}°)</span>
+              <span class="text-cyan-300 font-bold">TGT ${metrics.targetClo.toFixed(2)} CLO</span>
             </div>
 
             <div class="grid grid-cols-4 gap-1.5">
-              ${WILTON_HOURLY_FORECAST.map(h => {
-                const active = h.id === state.selectedHourId;
+              ${day.slots.map((s, idx) => {
+                const active = idx === state.selectedHourIdx;
                 return `
                   <button
                     type="button"
-                    onclick="selectForecastHour('${h.id}')"
-                    class="py-1.5 px-1 text-center font-mono-tech border cursor-pointer ${
+                    onclick="selectHour(${idx})"
+                    class="py-1 px-1 border text-center transition-all cursor-pointer ${
                       active
-                        ? 'border-cyan-300 bg-cyan-500/20 text-white'
-                        : 'border-cyan-400/20 bg-cyan-950/40 text-cyan-200/75'
+                        ? 'idroid-active-row'
+                        : 'bg-[#0b2229] border-cyan-400/30 text-sky-300'
                     }"
                   >
-                    <div class="text-[10px] opacity-80">${h.time}</div>
-                    <div class="text-xs font-semibold">${h.tempC}°C</div>
+                    <div class="font-mono-tech text-[10px] ${active ? 'text-cyan-200' : 'text-sky-300/85'}">${s.time}</div>
+                    <div class="font-condensed text-sm font-bold ${active ? 'text-[#e0f7fa]' : 'text-[#e0f7fa]'}">${s.temp}°C</div>
                   </button>
                 `;
               }).join('')}
             </div>
 
-            <div class="flex items-center justify-between gap-2 border border-cyan-400/25 bg-cyan-950/50 px-2.5 py-1.5 font-mono-tech text-xs">
-              <span class="${state.rigCommitted ? 'text-amber-300' : 'text-cyan-300'} font-semibold">
-                ${state.rigCommitted ? '✓ RIG COMMITTED' : 'RIG UNCOMMITTED'}
+            <div class="pt-1 border-t border-cyan-400/20 flex items-center justify-between font-mono-tech text-xs">
+              <span class="${state.rigCommitted ? 'text-cyan-300 font-bold' : 'text-sky-300'}">
+                ${state.rigCommitted ? 'RIG COMMITTED' : 'RIG UNCOMMITTED'}
               </span>
-              <span class="text-cyan-100/90">
-                RIG ${telemetry.rigClo.toFixed(2)} / ${telemetry.targetClo.toFixed(2)}
+              <span class="text-[#e0f7fa] font-bold">
+                RIG ${metrics.rigClo.toFixed(2)} / ${metrics.targetClo.toFixed(2)}
               </span>
             </div>
           </div>
 
+          <!-- Kadet 9L Pouch -->
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between font-mono-tech text-[11px]">
-              <span class="text-cyan-300/90 tracking-wider">KADET 9L POUCH</span>
-              <span class="text-amber-300">${packedCount}/${totalPouch} PACKED</span>
+            <div class="flex items-center justify-between font-mono-tech text-xs">
+              <span class="text-sky-300">KADET 9L POUCH</span>
+              <span class="text-cyan-300 font-bold">${packedCount}/${state.pouch.length} PACKED</span>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              ${state.pouchItems.map(item => `
+              ${state.pouch.map(item => `
                 <button
                   type="button"
                   onclick="togglePouchItem('${item.id}')"
-                  class="pouch-bubble ${item.packed ? 'pouch-bubble-packed' : ''} px-2.5 py-1 rounded-full font-mono-tech text-[11px] flex items-center gap-1.5"
+                  class="px-2.5 py-1 border font-mono-tech text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                    item.packed
+                      ? 'idroid-active-row'
+                      : 'bg-[#07181d] border-cyan-400/25 text-sky-300/65'
+                  }"
                 >
-                  <span class="inline-block w-1.5 h-1.5 rounded-full ${item.packed ? 'bg-cyan-300' : 'bg-slate-500'}"></span>
+                  <span class="w-1.5 h-1.5 rounded-full ${item.packed ? 'bg-cyan-300 shadow-[0_0_5px_#22d3ee]' : 'bg-sky-500/40'}"></span>
                   <span>${item.label}</span>
                 </button>
               `).join('')}
@@ -1601,435 +1594,471 @@
           </div>
         </section>
 
-        <!-- SECTION 03: DEPLOY -->
-        <section class="idroid-panel px-2.5 py-2 shrink-0 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
+        <!-- CARD 3: DEPLOY BAR -->
+        <section class="tactical-panel px-2.5 py-2 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2.5 flex-1">
             <button
               type="button"
               onclick="navigateTo('deploy')"
-              class="idroid-btn-cyan-active px-3 py-1.5 font-mono-tech text-xs font-semibold tracking-widest uppercase cursor-pointer"
+              class="idroid-header-bar px-3.5 py-1.5 font-condensed text-sm font-bold tracking-wide flex items-center justify-between gap-3 cursor-pointer flex-1 max-w-[165px]"
             >
-              DEPLOY &nbsp;▸
+              <span>Deploy</span>
+              <span class="text-cyan-300 text-xs">▶</span>
             </button>
-            <span class="font-mono-tech text-xs text-cyan-200/85">CYCLE #${state.cycleCount}</span>
+            <span class="font-mono-tech text-xs text-sky-300">CYCLE #${state.cycle}</span>
           </div>
-          <span class="font-mono-tech text-[11px] text-amber-300 border border-amber-400/45 bg-amber-950/35 px-2.5 py-1">
-            GATE READY
-          </span>
+          <div class="px-2 py-1 border font-mono-tech text-[11px] font-bold ${
+            gateReady
+              ? 'border-cyan-300 bg-cyan-400/15 text-[#e0f7fa]'
+              : 'border-cyan-400/40 bg-[#07181d] text-cyan-300'
+          }">
+            ${gateReady ? 'GATE READY' : 'PREP REQ'}
+          </div>
         </section>
       `;
     }
 
     function renderMissionsView() {
-      const priorityOps = state.missions.filter(m => m.type === 'priority').slice(0, 2);
-      const sideOps = state.missions.filter(m => m.type !== 'priority').slice(0, 4);
-      const poolPreview = state.sideOpsPool.slice(0, 6);
-
       return `
-        <!-- PRIORITY OPS WITH PER-MISSION CADENCE -->
-        <section class="idroid-panel p-2 space-y-1 shrink-0">
-          <div class="flex items-center justify-between font-mono-tech text-[10px]">
-            <span class="text-amber-300 tracking-wider">PRIORITY OPS // CADENCE</span>
-            <span class="text-amber-300/80">${priorityOps.length}</span>
-          </div>
-          <div>
-            ${priorityOps.map(m => renderMissionRow(m, { showAssignedTimer: false, allowCadenceCycle: true })).join('')}
-          </div>
-        </section>
+        <div class="flex-1 min-h-0 flex flex-col justify-between gap-2 overflow-hidden">
+          <!-- MGSV iDroid ALL MISSIONS TABLE -->
+          <section class="tactical-panel p-2.5 flex flex-col gap-1.5 flex-1 min-h-0 overflow-hidden">
+            <div class="flex items-center justify-between px-0.5 shrink-0">
+              <span class="font-condensed text-sm font-bold text-[#e0f7fa] tracking-wide">All Missions</span>
+              <span class="font-mono-tech text-xs text-cyan-300">${state.priorityOps.length + state.activeSideOps.length} ACTIVE</span>
+            </div>
 
-        <!-- ACTIVE SIDE OPS (SHOWS NEXT-CYCLE DEADLINE COUNTDOWN) -->
-        <section class="idroid-panel p-2 space-y-1 shrink-0">
-          <div class="flex items-center justify-between font-mono-tech text-[10px]">
-            <span class="text-cyan-300 tracking-wider">SIDE OPS // ACTIVE</span>
-            <span class="text-cyan-200/75">${sideOps.length}</span>
-          </div>
-          <div>
-            ${sideOps.length
-              ? sideOps.map(m => renderMissionRow(m, { showAssignedTimer: true, allowCadenceCycle: false })).join('')
-              : '<div class="py-1 font-mono-tech text-[10px] text-cyan-200/50 text-center">NO ACTIVE SIDE OPS</div>'
-            }
-          </div>
-        </section>
+            <!-- MGSV Column Headers -->
+            <div class="grid grid-cols-12 px-2 py-1 border-b border-cyan-400/40 font-condensed text-xs font-bold text-sky-300 shrink-0">
+              <div class="col-span-8">Mission Title</div>
+              <div class="col-span-2 text-center">Type</div>
+              <div class="col-span-2 text-right">Status</div>
+            </div>
 
-        <!-- LOW-INFO SIDE OPS STANDBY POOL -->
-        <section class="idroid-panel p-2 space-y-1 flex-1 min-h-0 flex flex-col justify-between">
-          <div class="flex items-center justify-between font-mono-tech text-[10px] text-cyan-300/85">
-            <span>SIDE OPS POOL (${state.sideOpsPool.length})</span>
-            <span>TAP TO ASSIGN</span>
-          </div>
-          <div class="flex-1 flex flex-col justify-center">
-            ${poolPreview.map(p => {
-              const showDot = !p.everCompleted && Boolean(p.isNew);
-              return `
+            <!-- Scrollable Tabular Rows -->
+            <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar border border-cyan-400/35 divide-y divide-cyan-400/20 bg-[#07181d]/70">
+              ${state.priorityOps.map(op => `
                 <button
                   type="button"
-                  onclick="deployFromSideOpsPool('${p.id}')"
-                  class="w-full idroid-list-row py-1 px-1 flex items-center justify-between gap-2 text-left cursor-pointer"
+                  onclick="toggleMission('priority', '${op.id}')"
+                  class="w-full grid grid-cols-12 items-center px-2 py-1.5 text-left transition-colors cursor-pointer ${
+                    op.done ? 'opacity-55' : 'hover:bg-cyan-400/15'
+                  }"
                 >
-                  <div class="flex items-center gap-1.5 min-w-0">
-                    <span class="fox-dot-slot w-2.5 min-w-[10px]">
-                      ${showDot ? '<span class="fox-new-sideop-dot"></span>' : ''}
+                  <div class="col-span-8 flex items-center gap-2 min-w-0 pr-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_6px_#f59e0b] shrink-0"></span>
+                    <span class="w-4 h-4 border border-amber-400/85 bg-[#061b22] flex items-center justify-center shrink-0 text-[11px] font-bold text-amber-300">
+                      ${op.done ? '✓' : ''}
                     </span>
-                    <span class="text-[11px] text-slate-200 truncate">${p.title}</span>
+                    <span class="text-sm font-semibold truncate ${op.done ? 'line-through text-sky-300' : 'text-amber-300'}">
+                      ${op.id} - ${op.title}
+                    </span>
                   </div>
-                  <span class="font-mono-tech text-[10px] text-cyan-300/90 shrink-0">/assign</span>
+                  <div class="col-span-2 flex justify-center">
+                    <span class="px-1.5 py-0.5 bg-amber-400/20 border border-amber-400/60 text-amber-300 font-mono-tech text-[10px] font-bold">MAIN</span>
+                  </div>
+                  <div class="col-span-2 text-right font-mono-tech text-xs text-amber-400 font-bold">
+                    ${op.cadence}
+                  </div>
                 </button>
-              `;
-            }).join('')}
-          </div>
-        </section>
+              `).join('')}
 
-        <button
-          type="button"
-          onclick="navigateTo('briefing')"
-          class="w-full py-1.5 shrink-0 idroid-btn font-mono-tech text-[11px] tracking-widest uppercase cursor-pointer"
-        >
-          ◄ &nbsp;CD /FOX_OPS/BRIEFING
-        </button>
+              ${state.activeSideOps.map(op => `
+                <button
+                  type="button"
+                  onclick="toggleMission('side', '${op.id}')"
+                  class="w-full grid grid-cols-12 items-center px-2 py-1.5 text-left transition-colors cursor-pointer ${
+                    op.done ? 'opacity-55' : 'hover:bg-cyan-400/15'
+                  }"
+                >
+                  <div class="col-span-8 flex items-center gap-2 min-w-0 pr-1">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#22d3ee] shrink-0"></span>
+                    <span class="w-4 h-4 border border-cyan-300/80 bg-[#061b22] flex items-center justify-center shrink-0 text-[11px] font-bold text-[#e0f7fa]">
+                      ${op.done ? '✓' : ''}
+                    </span>
+                    <span class="text-sm font-semibold truncate ${op.done ? 'line-through text-sky-300' : 'text-[#e0f7fa]'}">
+                      ${op.id} - ${op.title}
+                    </span>
+                  </div>
+                  <div class="col-span-2 flex justify-center">
+                    <span class="px-1.5 py-0.5 bg-cyan-400/15 border border-cyan-400/45 text-cyan-200 font-mono-tech text-[10px] font-bold">SIDE</span>
+                  </div>
+                  <div class="col-span-2 text-right font-mono-tech text-xs text-sky-300">
+                    ${op.done ? 'DONE' : 'OPEN'}
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- MGSV SIDE OPS POOL TABLE -->
+          <section class="tactical-panel p-2.5 flex flex-col gap-1.5 shrink-0 max-h-[34%]">
+            <div class="flex items-center justify-between font-condensed text-xs font-bold text-[#e0f7fa] shrink-0">
+              <span>SIDE OPS Pool (${state.poolSideOps.length})</span>
+              <span class="font-mono-tech text-[11px] text-cyan-300">TAP TO ASSIGN</span>
+            </div>
+            <div class="overflow-y-auto no-scrollbar border border-cyan-400/35 divide-y divide-cyan-400/20 bg-[#07181d]/70">
+              ${state.poolSideOps.map(op => `
+                <button
+                  type="button"
+                  onclick="assignPoolOp('${op.id}')"
+                  class="w-full py-1.5 px-2 flex items-center justify-between gap-2 text-left hover:bg-cyan-400/15 transition-colors cursor-pointer"
+                >
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400/75 shrink-0"></span>
+                    <span class="text-xs font-semibold text-[#e0f7fa] truncate">${op.id} - ${op.title}</span>
+                  </div>
+                  <span class="font-mono-tech text-[11px] text-cyan-300 shrink-0 font-bold">+ ASSIGN</span>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- RETURN TO BRIEFING BAR -->
+          <button
+            type="button"
+            onclick="navigateTo('briefing')"
+            class="idroid-btn w-full py-2 px-3 font-condensed text-sm font-bold tracking-wider flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+          >
+            <span>◄ RTB // BRIEFING</span>
+          </button>
+        </div>
       `;
     }
 
     function renderSortiePrepView() {
-      const telemetry = calculateThermalTelemetry();
-      const { shellItem, midItem, subMidItem, subMidEffectiveClo, baseItem, lowerItem, footwearItem } = telemetry.items;
+      const metrics = getThermalMetrics();
+      const day = getCurrentDay();
+      const { s, m, b, l, f } = metrics.items;
+      const baseLocked = m.noBase;
+      const subMidDisabled = m.id === 'none' || m.id === 'sweater_merino';
 
-      return `
-        <section class="idroid-panel p-2 space-y-1.5 shrink-0">
-          <!-- DAY OUTLOOK STRIP ABOVE HOURLY FORECAST -->
-          <div class="flex items-center justify-between gap-2 bg-[#071920]/85 border border-cyan-400/20 px-2 py-1 font-mono-tech text-[9px]">
-            <span class="text-amber-300 font-semibold shrink-0">DAY OUTLOOK</span>
-            <span class="text-cyan-100/90 truncate">MIN 3°C · MAX 5°C · WIND 12–15MPH</span>
-            <span class="text-cyan-300/80 shrink-0">${telemetry.hour.sky}</span>
-          </div>
-
-          <div class="flex items-center justify-between gap-1.5">
-            <div class="min-w-0">
-              <div class="font-mono-tech text-[9px] text-cyan-300/80 truncate">
-                WILTON ${telemetry.hour.tempC}°C · EFF ${telemetry.effectiveTempC}°C
+      const renderSlotCard = (slotKey, label, itemObj, extraRightHtml = '', lockedReason = '') => {
+        return `
+          <div class="bg-[#07181d]/85 border border-cyan-400/30 p-2 space-y-1">
+            <div class="flex items-center justify-between font-mono-tech text-[11px]">
+              <span class="text-cyan-300 font-bold">${label}</span>
+              <div class="flex items-center gap-2">
+                ${extraRightHtml}
+                <span class="text-[#e0f7fa] font-bold">${itemObj.clo.toFixed(2)} CLO</span>
               </div>
-              <div class="font-mono-tech text-xs text-white font-semibold">
-                TGT ${telemetry.targetClo.toFixed(2)} · RIG ${telemetry.rigClo.toFixed(2)} CLO
-              </div>
-            </div>
-            <span class="font-mono-tech text-[9px] px-1.5 py-0.5 border shrink-0 ${
-              telemetry.statusTone === 'optimal'
-                ? 'border-cyan-300/60 bg-cyan-500/15 text-cyan-200'
-                : 'border-amber-300/60 bg-amber-500/15 text-amber-200'
-            }">
-              ${telemetry.statusLabel}
-            </span>
-          </div>
-
-          <div class="grid grid-cols-6 gap-1 font-mono-tech text-[9px]">
-            ${WILTON_HOURLY_FORECAST.map(h => `
-              <button
-                type="button"
-                onclick="selectForecastHour('${h.id}')"
-                class="py-1 text-center border cursor-pointer ${
-                  h.id === state.selectedHourId
-                    ? 'border-cyan-300 bg-cyan-500/20 text-white'
-                    : 'border-cyan-400/20 bg-cyan-950/40 text-cyan-200/70'
-                }"
-              >
-                ${h.time}
-              </button>
-            `).join('')}
-            <button type="button" onclick="setRainTier(state.rainTier === 'dry' ? 'drizzle' : state.rainTier === 'drizzle' ? 'storm' : 'dry')" class="py-1 text-center border border-cyan-400/30 bg-cyan-950/50 text-cyan-200 uppercase cursor-pointer">
-              ${state.rainTier}
-            </button>
-            <button type="button" onclick="setActivityLevel(state.activityLevel === 'static' ? 'brisk' : state.activityLevel === 'brisk' ? 'high' : 'static')" class="py-1 text-center border border-amber-400/35 bg-amber-950/35 text-amber-200 uppercase cursor-pointer">
-              ${state.activityLevel}
-            </button>
-          </div>
-        </section>
-
-        <section class="flex-1 min-h-0 flex flex-col justify-between gap-1">
-          <!-- SHELL DROPDOWN -->
-          <div class="relative idroid-panel px-2.5 py-1.5 flex items-center justify-between gap-2">
-            <div class="min-w-0 flex-1">
-              <div class="font-mono-tech text-[9px] text-cyan-300">SHELL</div>
-              <select
-                aria-label="Shell Layer"
-                onchange="selectSlotItem('shell', this.value)"
-                class="w-full bg-[#071920]/90 border border-cyan-400/35 px-2 py-1 text-xs font-semibold text-white focus:outline-none focus:border-cyan-300 cursor-pointer"
-              >
-                ${WARDROBE_CATALOG.shell.map(item => `
-                  <option value="${item.id}" ${item.id === shellItem.id ? 'selected' : ''}>
-                    ${item.name} (${item.clo.toFixed(2)} CLO)
-                  </option>
-                `).join('')}
-              </select>
-            </div>
-            <span class="font-mono-tech text-[10px] text-cyan-300 shrink-0">${shellItem.clo.toFixed(2)} CLO</span>
-          </div>
-
-          <!-- MID DROPDOWN + SUB-MID TOGGLE -->
-          <div class="relative idroid-panel px-2.5 py-1.5 flex items-center justify-between gap-2">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-1">
-                <span class="font-mono-tech text-[9px] text-cyan-300">MID</span>
-                <span class="font-mono-tech text-[9px] text-cyan-300">
-                  ${midItem.clo.toFixed(2)} CLO${subMidItem.id === 'sm-merino' ? ` + ${subMidEffectiveClo.toFixed(2)} MERINO` : ''}
-                </span>
-              </div>
-              <select
-                aria-label="Mid Layer"
-                onchange="selectSlotItem('mid', this.value)"
-                class="w-full bg-[#071920]/90 border border-cyan-400/35 px-2 py-1 text-xs font-semibold text-white focus:outline-none focus:border-cyan-300 cursor-pointer"
-              >
-                ${WARDROBE_CATALOG.mid.map(item => `
-                  <option value="${item.id}" ${item.id === midItem.id ? 'selected' : ''}>
-                    ${item.name} (${item.clo.toFixed(2)} CLO)
-                  </option>
-                `).join('')}
-              </select>
             </div>
             <button
               type="button"
-              onclick="toggleSubMid()"
-              class="px-2 py-1.5 font-mono-tech text-[9px] border shrink-0 cursor-pointer self-end ${
-                subMidItem.id === 'sm-merino'
-                  ? 'border-cyan-300 bg-cyan-500/25 text-white'
-                  : 'border-cyan-400/30 bg-cyan-950/60 text-cyan-200/80'
+              onclick="openSlotSelector('${slotKey}')"
+              class="w-full px-2.5 py-1.5 border flex items-center justify-between gap-2 text-left transition-all cursor-pointer ${
+                lockedReason
+                  ? 'bg-[#061b22] border-cyan-400/20 text-sky-300/60'
+                  : 'idroid-btn'
               }"
             >
-              ${subMidItem.id === 'sm-merino' ? '✓ MERINO' : '+ SUB-MID'}
+              <span class="font-condensed text-sm font-bold truncate">
+                ${itemObj.name} (${itemObj.clo.toFixed(2)} CLO)
+              </span>
+              <span class="font-mono-tech text-[11px] shrink-0 text-cyan-300 font-bold">
+                ${lockedReason ? lockedReason : 'SELECT ▾'}
+              </span>
             </button>
           </div>
+        `;
+      };
 
-          <!-- BASE DROPDOWN -->
-          <div class="relative idroid-panel px-2.5 py-1.5 ${telemetry.raglanLockActive ? 'opacity-75' : ''} flex items-center justify-between gap-2">
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5">
-                <span class="font-mono-tech text-[9px] text-cyan-300">BASE</span>
-                ${telemetry.raglanLockActive ? '<span class="font-mono-tech text-[8px] text-amber-300 border border-amber-300/40 px-1">LOCK: NO_BASE</span>' : ''}
+      const subMidBtnHtml = `
+        <button
+          type="button"
+          onclick="toggleSubMid()"
+          class="px-2 py-0.5 border font-mono-tech text-[10px] font-bold transition-all cursor-pointer ${
+            state.subMidActive
+              ? 'idroid-active-row'
+              : subMidDisabled
+                ? 'bg-[#061b22] border-cyan-400/15 text-sky-300/35'
+                : 'bg-[#0b2229] border-cyan-400/40 text-cyan-300'
+          }"
+        >
+          ${state.subMidActive ? '✓ MERINO +0.28' : '+ SUB-MID'}
+        </button>
+      `;
+
+      return `
+        <div class="flex-1 min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
+          <!-- OUTLOOK, 5-DAY STRIP & THERMAL STATUS -->
+          <section class="tactical-panel p-2 space-y-1.5 shrink-0">
+            <div class="bg-[#07181d] border border-cyan-400/30 px-2 py-1 flex items-center justify-between font-mono-tech text-[11px]">
+              <span class="text-cyan-300 font-bold">${day.day} OUTLOOK</span>
+              <span class="text-sky-300">MIN ${day.min}° · MAX ${day.max}° · ${day.wind}</span>
+              <span class="text-cyan-200 truncate">${day.summary}</span>
+            </div>
+
+            <!-- 5-Day Mini Strip -->
+            <div class="grid grid-cols-5 gap-1">
+              ${state.fiveDayForecast.map((d, idx) => {
+                const active = idx === state.selectedDayIdx;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectDay(${idx})"
+                    class="py-0.5 px-1 border text-center transition-all cursor-pointer ${
+                      active ? 'idroid-active-row' : 'bg-[#07181d] border-cyan-400/25 text-sky-300'
+                    }"
+                  >
+                    <div class="font-mono-tech text-[10px] font-bold">${d.day} ${d.min}°/${d.max}°</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="font-mono-tech text-[11px] text-sky-300">
+                  WILTON ${metrics.ambientTemp}°C · EFF ${metrics.effectiveTemp.toFixed(1)}°C
+                </div>
+                <div class="font-condensed text-base font-bold text-[#e0f7fa]">
+                  TGT <span class="text-cyan-300">${metrics.targetClo.toFixed(2)}</span> · RIG <span class="text-[#e0f7fa]">${metrics.rigClo.toFixed(2)} CLO</span>
+                </div>
               </div>
-              <select
-                aria-label="Base Layer"
-                ${telemetry.raglanLockActive ? 'disabled' : ''}
-                onchange="selectSlotItem('base', this.value)"
-                class="w-full bg-[#071920]/90 border border-cyan-400/35 px-2 py-1 text-xs font-semibold text-white focus:outline-none focus:border-cyan-300 ${telemetry.raglanLockActive ? 'cursor-not-allowed' : 'cursor-pointer'}"
-              >
-                ${WARDROBE_CATALOG.base.map(item => `
-                  <option value="${item.id}" ${item.id === baseItem.id ? 'selected' : ''}>
-                    ${item.name} (${item.clo.toFixed(2)} CLO)
-                  </option>
-                `).join('')}
-              </select>
+              <div class="px-2 py-1 border font-mono-tech text-[10px] font-bold text-right ${
+                metrics.isWithinTol
+                  ? 'border-cyan-400/50 bg-cyan-400/15 text-cyan-200'
+                  : 'border-cyan-400/40 bg-[#07181d] text-sky-300'
+              }">
+                ${metrics.status}
+              </div>
             </div>
-            <span class="font-mono-tech text-[10px] text-cyan-300 shrink-0">${baseItem.clo.toFixed(2)} CLO</span>
-          </div>
 
-          <!-- LOWER DROPDOWN -->
-          <div class="relative idroid-panel px-2.5 py-1.5 flex items-center justify-between gap-2">
-            <div class="min-w-0 flex-1">
-              <div class="font-mono-tech text-[9px] text-cyan-300">LOWER</div>
-              <select
-                aria-label="Lower Layer"
-                onchange="selectSlotItem('lower', this.value)"
-                class="w-full bg-[#071920]/90 border border-cyan-400/35 px-2 py-1 text-xs font-semibold text-white focus:outline-none focus:border-cyan-300 cursor-pointer"
+            <div class="grid grid-cols-6 gap-1">
+              ${day.slots.map((slot, idx) => `
+                <button
+                  type="button"
+                  onclick="selectHour(${idx})"
+                  class="py-1 border font-mono-tech text-[10px] font-bold cursor-pointer ${
+                    idx === state.selectedHourIdx
+                      ? 'idroid-active-row'
+                      : 'bg-[#07181d] border-cyan-400/30 text-sky-300'
+                  }"
+                >
+                  ${slot.time}
+                </button>
+              `).join('')}
+
+              <button
+                type="button"
+                onclick="cycleRainTier()"
+                class="py-1 border font-mono-tech text-[10px] font-bold uppercase cursor-pointer ${
+                  state.rainTier === 'dry'
+                    ? 'bg-[#07181d] border-cyan-400/30 text-sky-300'
+                    : 'idroid-active-row'
+                }"
               >
-                ${WARDROBE_CATALOG.lower.map(item => `
-                  <option value="${item.id}" ${item.id === lowerItem.id ? 'selected' : ''}>
-                    ${item.name} (${item.clo.toFixed(2)} CLO)
-                  </option>
-                `).join('')}
-              </select>
-            </div>
-            <span class="font-mono-tech text-[10px] text-cyan-300 shrink-0">${lowerItem.clo.toFixed(2)} CLO</span>
-          </div>
+                ${state.rainTier}
+              </button>
 
-          <!-- FOOTWEAR DROPDOWN -->
-          <div class="relative idroid-panel px-2.5 py-1.5 flex items-center justify-between gap-2">
-            <div class="min-w-0 flex-1">
-              <div class="font-mono-tech text-[9px] text-cyan-300">FOOTWEAR</div>
-              <select
-                aria-label="Footwear Layer"
-                onchange="selectSlotItem('footwear', this.value)"
-                class="w-full bg-[#071920]/90 border border-cyan-400/35 px-2 py-1 text-xs font-semibold text-white focus:outline-none focus:border-cyan-300 cursor-pointer"
+              <button
+                type="button"
+                onclick="cycleActivityTier()"
+                class="py-1 border font-mono-tech text-[10px] font-bold uppercase idroid-btn cursor-pointer"
               >
-                ${WARDROBE_CATALOG.footwear.map(item => `
-                  <option value="${item.id}" ${item.id === footwearItem.id ? 'selected' : ''}>
-                    ${item.name} (${item.clo.toFixed(2)} CLO)
-                  </option>
-                `).join('')}
-              </select>
+                ${state.activityTier}
+              </button>
             </div>
-            <span class="font-mono-tech text-[10px] text-cyan-300 shrink-0">${footwearItem.clo.toFixed(2)} CLO</span>
-          </div>
-        </section>
+          </section>
 
-        <div class="shrink-0">
-          <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" onclick="autoFitRig()" class="py-2 idroid-btn font-mono-tech text-[10px] tracking-wider uppercase cursor-pointer">
-              ⚡ AUTO-FIT
+          <!-- 5 LAYER IN-APP SELECTOR CARDS -->
+          <section class="flex-1 min-h-0 flex flex-col justify-between gap-1 overflow-y-auto no-scrollbar">
+            ${renderSlotCard('shell', 'SHELL', s)}
+            ${renderSlotCard('mid', 'MID', m, subMidBtnHtml)}
+            ${renderSlotCard('base', 'BASE', b, '', baseLocked ? 'LOCKED (RAGLAN)' : '')}
+            ${renderSlotCard('lower', 'LOWER', l)}
+            ${renderSlotCard('footwear', 'FOOTWEAR', f)}
+          </section>
+
+          <!-- ACTION BAR + RETURN BUTTON -->
+          <section class="space-y-1.5 shrink-0">
+            <div class="grid grid-cols-3 gap-1.5">
+              <button
+                type="button"
+                onclick="handleAutoFit()"
+                class="idroid-btn py-2 px-2 font-condensed text-xs font-bold tracking-wider flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <span>Auto-Fit</span>
+              </button>
+              <button
+                type="button"
+                onclick="handleCycleRig()"
+                class="idroid-btn py-2 px-2 font-condensed text-xs font-bold tracking-wider flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <span>Cycle</span>
+              </button>
+              <button
+                type="button"
+                onclick="handleCommitRig()"
+                class="idroid-header-bar py-2 px-2 font-condensed text-xs font-bold tracking-wider flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <span>Commit</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="navigateTo('briefing')"
+              class="idroid-btn w-full py-1.5 px-3 font-condensed text-sm font-bold tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>◄ RTB // BRIEFING</span>
             </button>
-            <button type="button" onclick="cycleNextPresetRig()" class="py-2 idroid-btn font-mono-tech text-[10px] tracking-wider uppercase cursor-pointer">
-              ↻ CYCLE
-            </button>
-            <button type="button" onclick="commitRig()" class="py-2 idroid-btn-amber font-mono-tech text-[10px] font-semibold tracking-wider uppercase cursor-pointer">
-              ${state.rigCommitted ? '✓ COMMITTED' : 'COMMIT'}
-            </button>
-          </div>
+          </section>
         </div>
       `;
     }
 
     function renderDeployView() {
-      const checkedCount = state.deployChecks.filter(c => c.checked).length;
-      const allClear = checkedCount === state.deployChecks.length;
+      const metrics = getThermalMetrics();
+      const { s, m, b, l, f } = metrics.items;
+      const packedCount = state.pouch.filter(p => p.packed).length;
+      const allPacked = packedCount === state.pouch.length;
+      const allChecksPass = state.rigCommitted && metrics.isWithinTol && allPacked;
 
       return `
-        <section class="idroid-panel p-2.5 space-y-2 flex-1 min-h-0 flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-2 border-b border-cyan-400/20 pb-1.5">
-            <div>
-              <div class="font-mono-tech text-[9px] text-cyan-300/80">PRE-DEPARTURE VERIFICATION</div>
-              <h2 class="font-mono-tech text-sm text-white font-semibold tracking-wider">
-                DEPLOY CLEARANCE PROTOCOL
-              </h2>
+        <div class="flex-1 min-h-0 flex flex-col justify-between gap-2 overflow-hidden">
+          <section class="tactical-panel p-3 space-y-2.5 flex-1 min-h-0 flex flex-col justify-between overflow-y-auto no-scrollbar">
+            <div class="flex items-center justify-between border-b border-cyan-400/30 pb-2">
+              <div>
+                <div class="font-mono-tech text-xs text-cyan-300">SORTIE GATE VERIFICATION</div>
+                <div class="font-condensed text-xl font-bold text-[#e0f7fa]">CYCLE #${state.cycle} READINESS</div>
+              </div>
+              <div class="px-2.5 py-1 border font-mono-tech text-xs font-bold ${
+                allChecksPass
+                  ? 'border-cyan-300 bg-cyan-400/20 text-[#e0f7fa]'
+                  : 'border-cyan-400/40 bg-[#07181d] text-cyan-300'
+              }">
+                ${allChecksPass ? 'ALL GATES GREEN' : 'HOLD / CHECK'}
+              </div>
             </div>
-            <span class="font-mono-tech text-[10px] px-2 py-0.5 border ${
-              allClear
-                ? 'border-amber-300 bg-amber-500/20 text-amber-200'
-                : 'border-cyan-400/35 bg-cyan-950/60 text-cyan-200/80'
-            }">
-              ${checkedCount}/${state.deployChecks.length}
-            </span>
-          </div>
 
-          <div class="flex-1 flex flex-col justify-center">
-            ${state.deployChecks.map(item => `
-              <label class="idroid-list-row py-2 px-1 flex items-center gap-2.5 cursor-pointer">
-                <input
-                  type="checkbox"
-                  class="fox-checkbox w-4 h-4 min-w-[16px]"
-                  ${item.checked ? 'checked' : ''}
-                  onchange="toggleDeployCheck('${item.id}')"
-                />
-                <span class="font-mono-tech text-[11px] ${item.checked ? 'text-cyan-200' : 'text-slate-200'}">
-                  ${item.label}
+            <div class="space-y-1.5 font-mono-tech text-xs">
+              <div class="p-2 bg-[#07181d] border border-cyan-400/30 flex items-center justify-between">
+                <span class="text-sky-300">1. RIG COMMITMENT</span>
+                <span class="${state.rigCommitted ? 'text-cyan-300 font-bold' : 'text-sky-300/75'}">
+                  ${state.rigCommitted ? 'COMMITTED' : 'UNCOMMITTED'}
                 </span>
-              </label>
-            `).join('')}
-          </div>
+              </div>
+              <div class="p-2 bg-[#07181d] border border-cyan-400/30 flex items-center justify-between">
+                <span class="text-sky-300">2. THERMAL BALANCE</span>
+                <span class="${metrics.isWithinTol ? 'text-cyan-300 font-bold' : 'text-sky-300/75'}">
+                  ${metrics.rigClo.toFixed(2)} / ${metrics.targetClo.toFixed(2)} CLO
+                </span>
+              </div>
+              <div class="p-2 bg-[#07181d] border border-cyan-400/30 flex items-center justify-between">
+                <span class="text-sky-300">3. KADET 9L POUCH</span>
+                <span class="${allPacked ? 'text-cyan-300 font-bold' : 'text-sky-300/75'}">
+                  ${packedCount}/${state.pouch.length} PACKED
+                </span>
+              </div>
+            </div>
 
-          <button
-            type="button"
-            onclick="executeFieldDeploy()"
-            class="w-full py-2.5 idroid-btn-amber font-mono-tech text-[11px] font-semibold tracking-widest uppercase cursor-pointer"
-          >
-            ▸ &nbsp;EXECUTE FIELD DEPLOY (CYCLE #${state.cycleCount + 1})
-          </button>
-        </section>
+            <div class="bg-[#07181d] border border-cyan-400/30 p-2.5 space-y-1 text-xs">
+              <div class="font-mono-tech text-[11px] text-cyan-300 mb-1">STAGED LOADOUT ROSTER</div>
+              <div class="text-[#e0f7fa]">• SHELL: <strong>${s.name}</strong></div>
+              <div class="text-[#e0f7fa]">• MID: <strong>${m.name}</strong>${state.subMidActive ? ` + <strong>${SUB_MID_ITEM.name}</strong>` : ''}</div>
+              <div class="text-[#e0f7fa]">• BASE: <strong>${b.name}</strong></div>
+              <div class="text-[#e0f7fa]">• LOWER / FOOT: <strong>${l.name}</strong> · <strong>${f.name}</strong></div>
+            </div>
+          </section>
+
+          <section class="space-y-1.5 shrink-0">
+            <button
+              type="button"
+              onclick="advanceSortieCycle()"
+              class="idroid-header-bar w-full py-2.5 px-3 font-condensed text-sm font-bold tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Execute Sortie &amp; Advance Cycle #${state.cycle + 1}</span>
+            </button>
+            <button
+              type="button"
+              onclick="navigateTo('briefing')"
+              class="idroid-btn w-full py-2 px-3 font-condensed text-sm font-bold tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>◄ RTB // BRIEFING</span>
+            </button>
+          </section>
+        </div>
       `;
     }
 
     function renderApp() {
-      processMissionLifecycle();
+      syncInstallTriggerVisibility();
+      const metrics = getThermalMetrics();
+      const openOps = state.priorityOps.filter(x => !x.done).length + state.activeSideOps.filter(x => !x.done).length;
+      const packedCount = state.pouch.filter(x => x.packed).length;
 
-      const telemetry = calculateThermalTelemetry();
-      const openOpsCount = state.missions.filter(m => m.completedAt === null && m.expiredAt === null).length;
-      const packedCount = state.pouchItems.filter(p => p.packed).length;
-      const totalPouch = state.pouchItems.length;
-
-      // Update direct-tap breadcrumb segments
       const breadcrumbEl = document.getElementById('hud-breadcrumb');
       if (breadcrumbEl) {
-        if (state.currentRoute === 'briefing') {
-          breadcrumbEl.innerHTML = `<button type="button" onclick="navigateTo('briefing')" class="text-cyan-300 hover:text-white cursor-pointer truncate">fox_ops/briefing</button>`;
+        if (state.view === 'briefing') {
+          breadcrumbEl.innerHTML = `fox_ops/briefing`;
         } else {
-          breadcrumbEl.innerHTML = `
-            <button type="button" onclick="navigateTo('briefing')" class="text-cyan-300/85 hover:text-white cursor-pointer">fox_ops/briefing</button>
-            <span class="text-cyan-400/50">/</span>
-            <button type="button" onclick="navigateTo('${state.currentRoute}')" class="text-amber-300 font-semibold hover:text-white cursor-pointer truncate">${state.currentRoute}</button>
-          `;
+          breadcrumbEl.innerHTML = `fox_ops/briefing/<span class="text-cyan-300">${state.view}</span>`;
         }
       }
 
-      // Update 3 header stats
-      const opsStatEl = document.getElementById('hud-stat-ops');
-      const cloStatEl = document.getElementById('hud-stat-clo');
-      const pouchStatEl = document.getElementById('hud-stat-pouch');
-      if (opsStatEl) opsStatEl.textContent = `OPS ${openOpsCount}`;
-      if (cloStatEl) cloStatEl.textContent = `CLO ${telemetry.targetClo.toFixed(2)}`;
-      if (pouchStatEl) pouchStatEl.textContent = `PK ${packedCount}/${totalPouch}`;
-
-      // Update bottom status telemetry bar
-      const footerCycleEl = document.getElementById('hud-footer-cycle');
-      const footerCloEl = document.getElementById('hud-footer-clo');
-      if (footerCycleEl) footerCycleEl.textContent = `#${state.cycleCount}`;
-      if (footerCloEl) footerCloEl.textContent = `${telemetry.rigClo.toFixed(2)}/${telemetry.targetClo.toFixed(2)} CLO`;
-
-      // Render active screen
-      const container = document.getElementById('view-container');
-      if (!container) return;
-
-      if (state.currentRoute === 'missions') {
-        container.innerHTML = renderMissionsView();
-      } else if (state.currentRoute === 'sortie-prep') {
-        container.innerHTML = renderSortiePrepView();
-      } else if (state.currentRoute === 'deploy') {
-        container.innerHTML = renderDeployView();
-      } else {
-        container.innerHTML = renderBriefingView();
+      const statsEl = document.getElementById('hud-stats');
+      if (statsEl) {
+        statsEl.textContent = `BLD 156 · OPS ${openOps} · CLO ${metrics.targetClo.toFixed(2)} · PK ${packedCount}/${state.pouch.length}`;
       }
+
+      const footerCycle = document.getElementById('footer-cycle');
+      if (footerCycle) footerCycle.textContent = `CYC #${state.cycle}`;
+
+      const footerClo = document.getElementById('footer-clo-readout');
+      if (footerClo) {
+        footerClo.innerHTML = `RIG/TGT <span class="text-[#e0f7fa] font-bold">${metrics.rigClo.toFixed(2)}/${metrics.targetClo.toFixed(2)} CLO</span>`;
+      }
+
+      const main = document.getElementById('main-content');
+      if (!main) return;
+
+      let html = '';
+      if (state.view === 'briefing') html = renderBriefingView();
+      else if (state.view === 'missions') html = renderMissionsView();
+      else if (state.view === 'sortie-prep') html = renderSortiePrepView();
+      else if (state.view === 'deploy') html = renderDeployView();
+
+      main.innerHTML = html;
     }
 
-    function updateClocks() {
+    function updateClock() {
+      const el = document.getElementById('live-clock');
+      if (!el) return;
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
-      const footerClock = document.getElementById('hud-footer-clock');
-      if (footerClock) footerClock.textContent = `${hh}:${mm}`;
+      el.textContent = `${hh}:${mm}`;
     }
 
-    let bootFinished = false;
-    let bootInterval = null;
-
+    let bootDone = false;
     function finishBoot() {
-      if (bootFinished) return;
-      bootFinished = true;
-      if (bootInterval) clearInterval(bootInterval);
-
-      const bootScreen = document.getElementById('boot-screen');
-      const appShell = document.getElementById('app-shell');
-      if (bootScreen) {
-        bootScreen.style.opacity = '0';
-        setTimeout(() => {
-          bootScreen.style.display = 'none';
-        }, 280);
-      }
-      if (appShell) {
-        appShell.style.opacity = '1';
-      }
+      if (bootDone) return;
+      bootDone = true;
+      const bootEl = document.getElementById('boot-screen');
+      const appEl = document.getElementById('app-shell');
+      if (bootEl) bootEl.classList.add('hidden');
+      if (appEl) appEl.classList.remove('hidden');
+      ensureRigWithinToleranceIfUncommitted();
       renderApp();
-    }
-
-    function startBootSequence() {
-      let pct = 0;
-      const bar = document.getElementById('boot-bar');
-      const status = document.getElementById('boot-status');
-
-      bootInterval = setInterval(() => {
-        pct = Math.min(100, pct + 20);
-        if (bar) bar.style.width = `${pct}%`;
-        if (status) status.textContent = `SYNCING MASTER WARDROBE... ${pct}%`;
-        if (pct >= 100) {
-          clearInterval(bootInterval);
-          setTimeout(finishBoot, 160);
-        }
-      }, 90);
+      updateClock();
+      setInterval(updateClock, 15000);
     }
 
     window.onload = function () {
-      initPwaCapabilities();
-      updateClocks();
-      renderApp();
-      startBootSequence();
-      setInterval(() => {
-        updateClocks();
-        renderApp();
-      }, 30000);
+      let pct = 0;
+      const bar = document.getElementById('boot-bar');
+      const status = document.getElementById('boot-status');
+      const timer = setInterval(() => {
+        pct += 25;
+        if (bar) bar.style.width = `${Math.min(100, pct)}%`;
+        if (status) status.textContent = `SYNCING WILTON TELEMETRY... ${Math.min(100, pct)}%`;
+        if (pct >= 100) {
+          clearInterval(timer);
+          setTimeout(finishBoot, 160);
+        }
+      }, 90);
     };
   </script>
 </body>
