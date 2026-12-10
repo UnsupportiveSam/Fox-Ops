@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#061f29" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FOX-OPS" />
   <title>FOX-OPS Tactical Field & Sortie Terminal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -241,13 +246,17 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="font-mono-tech text-[12px] font-bold tracking-[0.14em] text-white uppercase truncate">
-              BLD #151
+              BLD #152
             </div>
             <div id="header-telemetry" class="font-mono-tech text-[10px] tracking-[0.1em] text-cyan-100 uppercase mt-0.5 truncate">
               <span id="header-weather-gold" class="gold-weather-text font-bold">DRY +4&deg;C</span>
             </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="install-pwa-btn"
+              class="hidden px-2 py-1 border border-emerald-300 idroid-cyan-glow font-mono-tech text-[10px] font-bold tracking-[0.1em] text-emerald-100 uppercase transition">
+              INSTALL
+            </button>
             <button type="button" id="open-ar-btn"
               class="px-2 py-1 border border-cyan-200/75 bg-[#0b4457]/85 hover:bg-cyan-300/20 font-mono-tech text-[10px] font-bold tracking-[0.1em] text-white uppercase transition">
               AR CAM
@@ -470,12 +479,209 @@
       <!-- Codec Subtitle / Transmission Footer -->
       <div class="shrink-0 px-3 py-2 border-t border-cyan-200/55 bg-[#062935] font-mono-tech text-[10.5px] text-white flex items-center justify-between gap-2">
         <span id="codex-status-msg" class="truncate text-emerald-200">READY</span>
-        <span class="text-[9.5px] text-cyan-100/75 shrink-0">BLD #151</span>
+        <span class="text-[9.5px] text-cyan-100/75 shrink-0">BLD #152</span>
       </div>
     </div>
   </div>
 
   <script>
+    // Single-File Progressive Web App (PWA) Bootstrap: Dynamic PNG Icons + Inline Manifest + Service Worker
+    (() => {
+      let deferredInstallPrompt = null;
+
+      function generatePwaIconDataUrl(size) {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return '';
+
+          // Deep cerulean tactical background
+          const grad = ctx.createRadialGradient(size * 0.5, size * 0.42, size * 0.06, size * 0.5, size * 0.5, size * 0.72);
+          grad.addColorStop(0, '#125a73');
+          grad.addColorStop(0.55, '#093445');
+          grad.addColorStop(1, '#061f29');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size, size);
+
+          // Fine tactical grid lines
+          ctx.strokeStyle = 'rgba(165, 243, 252, 0.14)';
+          ctx.lineWidth = Math.max(1, size * 0.004);
+          const step = size / 8;
+          for (let i = 1; i < 8; i++) {
+            ctx.beginPath();
+            ctx.moveTo(i * step, 0);
+            ctx.lineTo(i * step, size);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(0, i * step);
+            ctx.lineTo(size, i * step);
+            ctx.stroke();
+          }
+
+          // Outer HUD frame border
+          const pad = size * 0.075;
+          ctx.strokeStyle = 'rgba(165, 243, 252, 0.78)';
+          ctx.lineWidth = Math.max(2, size * 0.014);
+          ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
+
+          // Double-ring iDroid radar reticle
+          const cx = size * 0.5;
+          const cy = size * 0.44;
+          ctx.strokeStyle = 'rgba(103, 232, 249, 0.88)';
+          ctx.lineWidth = Math.max(2, size * 0.016);
+          ctx.beginPath();
+          ctx.arc(cx, cy, size * 0.25, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(255, 216, 117, 0.85)';
+          ctx.lineWidth = Math.max(1.5, size * 0.01);
+          ctx.beginPath();
+          ctx.arc(cx, cy, size * 0.175, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Crosshair ticks
+          ctx.strokeStyle = 'rgba(238, 252, 255, 0.9)';
+          ctx.lineWidth = Math.max(1.5, size * 0.01);
+          const tick = size * 0.045;
+          ctx.beginPath();
+          ctx.moveTo(cx - size * 0.29, cy);
+          ctx.lineTo(cx - size * 0.21, cy);
+          ctx.moveTo(cx + size * 0.21, cy);
+          ctx.lineTo(cx + size * 0.29, cy);
+          ctx.moveTo(cx, cy - size * 0.29);
+          ctx.lineTo(cx, cy - size * 0.21);
+          ctx.moveTo(cx, cy + size * 0.21);
+          ctx.lineTo(cx, cy + size * 0.29);
+          ctx.stroke();
+
+          // Bold FOX // OPS Emblem Typography
+          ctx.fillStyle = '#eefcff';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = `800 ${Math.round(size * 0.135)}px Inter, system-ui, sans-serif`;
+          ctx.fillText('FOX // OPS', cx, size * 0.77);
+
+          ctx.fillStyle = '#ffd875';
+          ctx.font = `700 ${Math.round(size * 0.062)}px monospace`;
+          ctx.fillText('iDROID TERMINAL', cx, size * 0.865);
+
+          return canvas.toDataURL('image/png');
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function setupInstallablePwa() {
+        const icon192 = generatePwaIconDataUrl(192);
+        const icon512 = generatePwaIconDataUrl(512);
+
+        if (icon192) {
+          const appleTouch = document.createElement('link');
+          appleTouch.rel = 'apple-touch-icon';
+          appleTouch.href = icon192;
+          document.head.appendChild(appleTouch);
+        }
+
+        const baseUrl = window.location.href.split('#')[0].split('?')[0];
+        const scopeUrl = baseUrl.endsWith('/') ? baseUrl : baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
+
+        const manifestObj = {
+          id: scopeUrl || './',
+          name: 'FOX-OPS Tactical Field Terminal',
+          short_name: 'FOX-OPS',
+          description: 'MGSV iDroid Tactical Field Operations & Thermal Sortie Terminal',
+          start_url: baseUrl || './',
+          scope: scopeUrl || './',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#061f29',
+          theme_color: '#061f29',
+          icons: [
+            ...(icon192 ? [{ src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' }] : []),
+            ...(icon512 ? [{ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] : [])
+          ]
+        };
+
+        try {
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const link = document.createElement('link');
+          link.rel = 'manifest';
+          link.href = manifestUrl;
+          document.head.appendChild(link);
+        } catch (err) {
+          // Ignore manifest creation error in restricted sandboxes
+        }
+
+        // Register inline Service Worker on HTTPS or localhost for full Chrome PWA installability
+        const isSecureContext = window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        if ('serviceWorker' in navigator && isSecureContext) {
+          const swCode = `
+            const CACHE_NAME = 'fox-ops-pwa-bld152';
+            self.addEventListener('install', (event) => {
+              self.skipWaiting();
+            });
+            self.addEventListener('activate', (event) => {
+              event.waitUntil(
+                caches.keys().then((keys) =>
+                  Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+                ).then(() => self.clients.claim())
+              );
+            });
+            self.addEventListener('fetch', (event) => {
+              if (event.request.method !== 'GET') return;
+              event.respondWith(
+                fetch(event.request)
+                  .then((response) => {
+                    if (response && response.status === 200) {
+                      const copy = response.clone();
+                      caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+                    }
+                    return response;
+                  })
+                  .catch(() => caches.match(event.request))
+              );
+            });
+          `;
+          try {
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
+          } catch (err) {
+            // Ignore SW registration error if origin blocks blob SW
+          }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          const installBtn = document.getElementById('install-pwa-btn');
+          if (installBtn) installBtn.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+          deferredInstallPrompt = null;
+          const installBtn = document.getElementById('install-pwa-btn');
+          if (installBtn) installBtn.classList.add('hidden');
+        });
+
+        document.addEventListener('click', async (e) => {
+          if (e.target.closest('#install-pwa-btn') && deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            await deferredInstallPrompt.userChoice.catch(() => {});
+            deferredInstallPrompt = null;
+            const installBtn = document.getElementById('install-pwa-btn');
+            if (installBtn) installBtn.classList.add('hidden');
+          }
+        });
+      }
+
+      setupInstallablePwa();
+    })();
+
     (() => {
       const STORAGE_KEY = 'fox_ops_terminal_v12';
       const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
